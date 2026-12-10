@@ -190,6 +190,28 @@ export default function NavbarAsisten({
       />
 
       <NavLink
+        to="/absen"
+        className={({ isActive }) =>
+          `${navLinkBase} ${isActive ? navLinkActive : ""}`
+        }
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="h-5 w-5"
+          aria-hidden
+        >
+          <path
+            fillRule="evenodd"
+            d="M7.5 4.5A2.25 2.25 0 0 1 9.75 2.25h2.25A2.25 2.25 0 0 1 14.25 4.5v.75h.877A3.375 3.375 0 0 1 18.5 8.625v9.375a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3V8.625A3.375 3.375 0 0 1 7.05 5.25h.45V4.5ZM9 4.5v.75h4.5V4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75Zm5.78 6.97a.75.75 0 1 0-1.06-1.06l-3.22 3.22-1.345-1.345a.75.75 0 1 0-1.06 1.06l1.875 1.875a.75.75 0 0 0 1.06 0l3.75-3.75Z"
+            clipRule="evenodd"
+          />
+        </svg>
+        <span>Absen</span>
+      </NavLink>
+
+      <NavLink
         to="/profile"
         className={({ isActive }) =>
           `${navLinkBase} ${isActive ? navLinkActive : ""}`
