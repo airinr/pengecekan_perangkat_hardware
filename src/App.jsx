@@ -36,6 +36,7 @@ import AdminLabDetail from "@/pages/admin/AdminLabDetail";
 import DaftarDosen from "@/pages/admin/DaftarDosen";
 import DaftarKelas from "@/pages/admin/DaftarKelas";
 import MasterBarang from "@/pages/admin/MasterBarang";
+import PersetujuanPelaporan from "@/pages/admin/PersetujuanPelaporan";
 
 // ---- Legacy redirect: /perangkatlab?lab=609|610 -> /perangkat/:labId ----
 function LegacyPerangkatRedirect() {
@@ -134,6 +135,14 @@ function App() {
               element={
                 <RequireAuth allowRoles={["admin"]}>
                   <DashboardAdmin />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/persetujuan"
+              element={
+                <RequireAuth allowRoles={["admin"]}>
+                  <PersetujuanPelaporan />
                 </RequireAuth>
               }
             />

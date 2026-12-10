@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { fetchHistoryStatus, fetchPraktikumHistory } from "./api";
 import {
+  getApprovalStatus,
   getClassName,
   getDosenName,
   getHistoryId,
+  getPertemuan,
   getUserName,
   isSameLab,
   toAbsoluteUrl,
@@ -47,6 +49,7 @@ export function usePraktikumHistory(kodePraktikum, labCode) {
             raw: h,
             idHistory: getHistoryId(h),
             tgl: h?.tanggal ?? "",
+            pertemuan: getPertemuan(h),
             kelas: getClassName(h),
             waktu: h?.waktu ?? "",
             dosen: getDosenName(h),
@@ -54,6 +57,7 @@ export function usePraktikumHistory(kodePraktikum, labCode) {
             ttdUrl: toAbsoluteUrl(h?.ttd),
             tindak_lanjut: h?.tindakLanjut ?? "",
             statusText: statusList[i],
+            persetujuan: getApprovalStatus(h),
           })),
         );
       } catch (e) {

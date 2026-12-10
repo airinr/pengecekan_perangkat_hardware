@@ -86,15 +86,7 @@ export async function apiUpload(path, formData) {
     },
     body: formData,
   });
-  if (!res.ok) {
-    let text = "";
-    try {
-      text = await res.text();
-    } catch {
-      /* abaikan */
-    }
-    throw new Error(text || `HTTP ${res.status}`);
-  }
+  if (!res.ok) throw new Error(await parseError(res));
   return res.json().catch(() => ({}));
 }
 

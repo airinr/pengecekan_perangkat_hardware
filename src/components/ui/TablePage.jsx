@@ -61,6 +61,9 @@ export default function TablePage({
   searchPlaceholder = "Cari data…",
   dateKey = "tgl",
   searchKeys,
+  toolbar,
+  emptyMessage,
+  emptySubtext,
 }) {
   const navigate = useNavigate();
 
@@ -140,17 +143,22 @@ export default function TablePage({
           )}
         </div>
 
-        {addRoute && (
-          <button
-            type="button"
-            onClick={() => navigate(addRoute)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md active:scale-95 transition"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            <span>{addLabel}</span>
-          </button>
+        {(toolbar || addRoute) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {toolbar}
+            {addRoute && (
+              <button
+                type="button"
+                onClick={() => navigate(addRoute)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md active:scale-95 transition"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                <span>{addLabel}</span>
+              </button>
+            )}
+          </div>
         )}
       </div>
 
@@ -234,7 +242,12 @@ export default function TablePage({
       )}
 
       {/* Main Table */}
-      <Table columns={columns} data={filteredRows} />
+      <Table
+        columns={columns}
+        data={filteredRows}
+        emptyMessage={emptyMessage}
+        emptySubtext={emptySubtext}
+      />
     </div>
   );
 }

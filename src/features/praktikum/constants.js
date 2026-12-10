@@ -99,6 +99,7 @@ export const LEGACY_FORM_REDIRECTS = [
 export const HISTORY_COLUMNS = [
   { key: "no", header: "#" },
   { key: "tgl", header: "Hari/Tanggal" },
+  { key: "pertemuan", header: "Pertemuan" },
   { key: "kelas", header: "Kelas" },
   { key: "waktu", header: "Waktu" },
   { key: "dosen", header: "Dosen" },
@@ -111,3 +112,17 @@ export const HISTORY_COLUMNS = [
 
 export const STATUS_COMPLETE = "Lengkap";
 export const STATUS_INCOMPLETE = "Tidak Lengkap";
+
+export const APPROVAL_PENDING = "pending";
+export const APPROVAL_APPROVED = "approved";
+export const APPROVAL_REJECTED = "rejected";
+
+export const APPROVAL_LABELS = {
+  [APPROVAL_PENDING]: "Menunggu",
+  [APPROVAL_APPROVED]: "Disetujui",
+  [APPROVAL_REJECTED]: "Ditolak",
+};
+
+export const APPROVAL_OPTIONS = Object.entries(APPROVAL_LABELS).map(
+  ([value, label]) => ({ value, label }),
+);

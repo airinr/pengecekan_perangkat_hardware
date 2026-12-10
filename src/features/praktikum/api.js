@@ -1,4 +1,4 @@
-import { apiGet } from "@/lib/apiClient";
+import { apiGet, apiPut } from "@/lib/apiClient";
 import { computeStatus } from "./helpers";
 
 export async function fetchPraktikumHistory(kodePraktikum, labCode, signal) {
@@ -23,4 +23,17 @@ export async function fetchHistoryStatus(idHistory) {
   } catch {
     return "Tidak Lengkap";
   }
+}
+
+export async function fetchApprovalList(status, signal) {
+  const qs = status ? `?status=${encodeURIComponent(status)}` : "";
+  const payload = await apiGet(`/praktikum/getApprovalList${qs}`, { signal });
+  return Array.isArray(payload?.data) ? payload.data : [];
+}
+
+export async function changeStatusApproval(idHistory, statusApproval) {
+  return apiPut(
+    `/praktikum/changeStatusApproval/${encodeURIComponent(idHistory)}`,
+    { status_approval: statusApproval },
+  );
 }
