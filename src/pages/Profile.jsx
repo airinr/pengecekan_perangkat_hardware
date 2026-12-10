@@ -5,6 +5,17 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRole } from "../contexts/RoleContext";
+import { Table } from "@/components/ui/DataTable";
+import PeriodePicker from "@/features/absensi/PeriodePicker";
+import { fetchAbsensiSaya } from "@/features/absensi/api";
+import {
+  ABSEN_HADIR,
+  MONTH_OPTIONS,
+  formatTanggal,
+  formatWaktu,
+  getWibPeriod,
+  statusBadgeClass,
+} from "@/features/absensi/constants";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
 const NGROK_HEADERS = { "ngrok-skip-browser-warning": "true" };
@@ -48,6 +59,11 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [showConfirm, setShowConfirm] = useState(false); // <-- dikembalikan
+
+  const [periodeAbsensi, setPeriodeAbsensi] = useState(() => getWibPeriod());
+  const [absensi, setAbsensi] = useState([]);
+  const [absensiLoading, setAbsensiLoading] = useState(false);
+  const [absensiError, setAbsensiError] = useState("");
 
   const onLogout = () => {
     localStorage.removeItem("token");
@@ -124,6 +140,76 @@ export default function Profile() {
   const nim = user?.nim || "-";
   const currentRole = user?.role || role || "-";
   const initial = String(displayName).charAt(0).toUpperCase();
+
+  useEffect(() => {
+    if (currentRole !== "asisten") return undefined;
+    const controller = new AbortController();
+    setAbsensiLoading(true);
+    setAbsensiError("");
+    fetchAbsensiSaya(
+      periodeAbsensi.bulan,
+      periodeAbsensi.tahun,
+      controller.signal,
+    )
+      .then((data) => {
+        if (!controller.signal.aborted) setAbsensi(data);
+      })
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        setAbsensi([]);
+        setAbsensiError(error?.message || "Gagal memuat absensi.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setAbsensiLoading(false);
+      });
+    return () => controller.abort();
+  }, [currentRole, periodeAbsensi]);
+
+  const absensiRingkasan = useMemo(() => {
+    const hadir = absensi.filter((row) => row.status === ABSEN_HADIR).length;
+    return { hadir, tidakHadir: absensi.length - hadir, total: absensi.length };
+  }, [absensi]);
+
+  const absensiBulanLabel =
+    MONTH_OPTIONS.find((month) => month.value === periodeAbsensi.bulan)
+      ?.label ?? periodeAbsensi.bulan;
+
+  const absensiRows = useMemo(
+    () =>
+      absensi.map((row, index) => ({
+        id: row.idAbsen ?? index,
+        tanggal: formatTanggal(row.tanggalAbsen),
+        status: row.status,
+        deskripsi: row.deskripsi || "-",
+        jam: formatWaktu(row.waktuAbsen),
+      })),
+    [absensi],
+  );
+
+  const absensiColumns = [
+    { key: "tanggal", header: "Tanggal" },
+    {
+      key: "status",
+      header: "Status",
+      render: (value) => (
+        <span
+          className={`inline-flex items-center rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${statusBadgeClass(value)}`}
+        >
+          {value}
+        </span>
+      ),
+    },
+    {
+      key: "deskripsi",
+      header: "Keterangan",
+      render: (value) => (
+        <div className="max-w-[22rem] whitespace-pre-line break-words">
+          {value}
+        </div>
+      ),
+    },
+    { key: "jam", header: "Jam" },
+  ];
 
   return (
     <div className="w-full min-h-screen bg-black text-slate-100 lg:ml-56 pt-16 sm:pt-6">
@@ -233,6 +319,78 @@ export default function Profile() {
             </button>
           </div>
         </div>
+
+        {currentRole === "asisten" && (
+          <div className="mt-6 w-full rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 className="text-lg md:text-xl font-bold tracking-tight text-white">
+                  Absensi Saya
+                </h2>
+                <p className="mt-1 text-xs text-slate-400">
+                  Rekap kehadiran {absensiBulanLabel}{" "}
+                  {periodeAbsensi.tahun}
+                </p>
+              </div>
+              <PeriodePicker
+                bulan={periodeAbsensi.bulan}
+                tahun={periodeAbsensi.tahun}
+                onChange={setPeriodeAbsensi}
+              />
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3">
+                <div className="text-[11px] uppercase tracking-wide text-emerald-200/80">
+                  Hadir
+                </div>
+                <div className="mt-1 text-lg font-bold text-emerald-300">
+                  {absensiRingkasan.hadir}
+                </div>
+              </div>
+              <div className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3">
+                <div className="text-[11px] uppercase tracking-wide text-rose-200/80">
+                  Tidak Hadir
+                </div>
+                <div className="mt-1 text-lg font-bold text-rose-300">
+                  {absensiRingkasan.tidakHadir}
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-slate-950/60 p-3">
+                <div className="text-[11px] uppercase tracking-wide text-slate-400">
+                  Catatan
+                </div>
+                <div className="mt-1 text-lg font-bold text-slate-200">
+                  {absensiRingkasan.total}
+                </div>
+              </div>
+            </div>
+
+            {absensiError && (
+              <div
+                role="alert"
+                className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+              >
+                {absensiError}
+              </div>
+            )}
+
+            <div className="mt-4">
+              {absensiLoading ? (
+                <div className="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-6 text-sm text-slate-300">
+                  Memuat absensi…
+                </div>
+              ) : (
+                <Table
+                  columns={absensiColumns}
+                  data={absensiRows}
+                  emptyMessage={`Belum ada absensi pada ${absensiBulanLabel} ${periodeAbsensi.tahun}`}
+                  emptySubtext="Isi absen harian melalui menu Absen."
+                />
+              )}
+            </div>
+          </div>
+        )}
       </section>
 
       <div className="w-screen px-4 sm:px-6 lg:px-8 pb-10">

@@ -1,5 +1,6 @@
 /* eslint-disable no-empty */
 import React, { useState, useRef, useEffect } from "react";
+import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { useRole } from "../contexts/RoleContext";
 import logo from "../assets/images/ap2sc.jpg";
@@ -15,6 +16,33 @@ function mapRole(raw) {
     return "asisten";
   return "asisten"; // fallback aman
 }
+
+/** ========== Util: ambil role dari payload backend ========== */
+function roleFromPayload(payload) {
+  if (typeof payload === "string") return payload;
+  return (
+    payload?.role ||
+    payload?.data?.role ||
+    payload?.user?.role ||
+    payload?.roleCode ||
+    (Array.isArray(payload?.roles) ? payload.roles[0] : "") ||
+    payload?.level ||
+    payload?.userType ||
+    ""
+  );
+}
+
+/** ========== Util: pesan error callback Google OAuth ========== */
+const OAUTH_ERROR_MESSAGES = {
+  access_denied: "Login Google dibatalkan.",
+  invalid_request: "Permintaan login Google tidak lengkap.",
+  invalid_state: "Sesi login Google kedaluwarsa. Silakan coba lagi.",
+  email_not_verified: "Email kampus Anda belum terverifikasi.",
+  domain_not_allowed: "Gunakan akun Google @unikom.ac.id.",
+  account_conflict: "Email ini sudah terhubung ke akun Google lain.",
+  account_inactive: "Akun Anda belum diaktifkan oleh admin.",
+  oauth_failed: "Login Google gagal. Silakan coba lagi.",
+};
 
 /** ========== Util: parse JSON aman ========== */
 async function parseJsonSafe(res) {
@@ -45,6 +73,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPwd, setShowPwd] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState(false);
   const [isOnline, setIsOnline] = useState(navigator.onLine ?? true);
 
   // Validasi required & format field (touched)
@@ -66,12 +95,27 @@ export default function Login() {
   // === KONFIG API ===
   const API_BASE = import.meta.env.VITE_API_URL || "";
   const NGROK_HEADERS = { "ngrok-skip-browser-warning": "true" };
+  const googleAuthUrl = API_BASE ? `${API_BASE}/auth/oauth/google` : "";
 
   const goToDashboardByRole = (role) => {
     if (role === "admin") navigate("/dashboard_admin", { replace: true });
-    else if (role === "asisten")
-      navigate("/dashboard_asisten", { replace: true });
-    else navigate("/", { replace: true });
+    else navigate("/dashboard_asisten", { replace: true });
+  };
+
+  // Simpan sesi lalu pastikan role sudah ter-commit sebelum navigasi.
+  // navigate() berjalan di dalam startTransition, jadi tanpa flushSync
+  // RequireAuth bisa membaca role lama dan melempar user ke "/".
+  const finishLogin = (token, userRole, userObj) => {
+    localStorage.setItem("token", token);
+    localStorage.setItem("role", userRole);
+    if (userObj && Object.keys(userObj).length) {
+      localStorage.setItem("user", JSON.stringify(userObj));
+    }
+
+    flushSync(() => setRole(userRole));
+
+    Toast.fire({ icon: "success", title: "Login Berhasil" });
+    goToDashboardByRole(userRole);
   };
 
   // ✅ Ambil pesan backend (JSON {message} atau text biasa)
@@ -105,6 +149,89 @@ export default function Login() {
 
     return raw;
   };
+
+  // ✅ Ambil role dari token (dipakai login manual & Google OAuth)
+  const fetchRole = async (token, signal) => {
+    const roleRes = await fetch(`${API_BASE}/role/getRole`, {
+      method: "GET",
+      headers: {
+        Accept: "text/plain, application/json;q=0.9",
+        Authorization: `Bearer ${token}`,
+        ...NGROK_HEADERS,
+      },
+      signal,
+    });
+
+    const roleBody = await roleRes.clone().text().catch(() => "");
+
+    if (!roleRes.ok) {
+      throw new Error(
+        mapErrorMessage(pickBackendMessage(roleBody)) ||
+          "Gagal mengambil role dari server."
+      );
+    }
+
+    const ct = roleRes.headers.get("content-type") || "";
+    let rawRole = roleBody;
+    if (ct.includes("application/json")) {
+      try {
+        rawRole = roleFromPayload(JSON.parse(roleBody));
+      } catch {}
+    }
+
+    rawRole = String(rawRole)
+      .trim()
+      .replace(/^"+|"+$/g, "");
+
+    if (!rawRole) throw new Error("Server tidak mengembalikan role yang valid.");
+    return rawRole;
+  };
+
+  // ✅ Selesaikan login Google: token dari fragment -> role -> dashboard
+  const completeOAuthLogin = async (token) => {
+    setOauthLoading(true);
+    try {
+      const rawRole = await fetchRole(token);
+      const userRole = mapRole(rawRole);
+
+      finishLogin(token, userRole);
+    } catch (err) {
+      showErrorAlert(
+        "Login Google Gagal",
+        err?.message || "Terjadi kesalahan saat login. Coba lagi."
+      );
+      setOauthLoading(false);
+    }
+  };
+
+  // ✅ Callback Google OAuth datang sebagai fragment: #token=<jwt> / #error=<kode>
+  // Fragment tidak dikirim ke server dan langsung dibersihkan dari URL.
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+
+    const params = new URLSearchParams(hash);
+    const token = params.get("token");
+    const error = params.get("error");
+    if (!token && !error) return;
+
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search
+    );
+
+    if (error) {
+      showErrorAlert(
+        "Login Google Gagal",
+        OAUTH_ERROR_MESSAGES[error] || OAUTH_ERROR_MESSAGES.oauth_failed
+      );
+      return;
+    }
+
+    completeOAuthLogin(token);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // ✅ SINKRONISASI AUTOFILL:
   // Browser autofill sering mengisi DOM input tanpa memicu SyntheticEvent React.
@@ -264,77 +391,17 @@ export default function Login() {
         return;
       }
 
-      localStorage.setItem("token", token);
-      if (userObj && Object.keys(userObj).length) {
-        localStorage.setItem("user", JSON.stringify(userObj));
-      }
-
       // 2) AMBIL ROLE PENGGUNA
-      const roleRes = await fetch(`${API_BASE}/role/getRole`, {
-        method: "GET",
-        headers: {
-          Accept: "text/plain, application/json;q=0.9",
-          Authorization: `Bearer ${token}`,
-          ...NGROK_HEADERS,
-        },
-        signal: controller.signal,
-      });
-
-      const roleBody = await roleRes
-        .clone()
-        .text()
-        .catch(() => "");
-
-      if (!roleRes.ok) {
-        const backendMsg = pickBackendMessage(roleBody);
-        showErrorAlert(
-          "Gagal Mengambil Role",
-          mapErrorMessage(backendMsg) || "Gagal mengambil role dari server."
-        );
-        return;
-      }
-
-      const ct = roleRes.headers.get("content-type") || "";
-      let rawRole = "";
-
-      if (ct.includes("application/json")) {
-        try {
-          const parsed = JSON.parse(roleBody);
-          rawRole =
-            typeof parsed === "string"
-              ? parsed
-              : parsed?.role ||
-                parsed?.data?.role ||
-                parsed?.user?.role ||
-                parsed?.roleCode ||
-                (Array.isArray(parsed?.roles) ? parsed.roles[0] : "") ||
-                parsed?.level ||
-                parsed?.userType ||
-                "";
-        } catch {
-          rawRole = roleBody;
-        }
-      } else {
-        rawRole = roleBody;
-      }
-
-      rawRole = String(rawRole)
-        .trim()
-        .replace(/^"+|"+$/g, "");
-
-      if (!rawRole) {
-        showErrorAlert(
-          "Gagal Mengambil Role",
-          "Server tidak mengembalikan role yang valid."
-        );
+      let rawRole;
+      try {
+        rawRole = await fetchRole(token, controller.signal);
+      } catch (err) {
+        showErrorAlert("Gagal Mengambil Role", err.message);
         return;
       }
 
       const userRole = mapRole(rawRole);
-      localStorage.setItem("role", userRole);
-      setRole(userRole);
-      Toast.fire({ icon: "success", title: "Login Berhasil" });
-      goToDashboardByRole(userRole);
+      finishLogin(token, userRole, userObj);
     } catch (err) {
       showErrorAlert(
         "Login Gagal",
@@ -602,7 +669,7 @@ export default function Login() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || oauthLoading}
                   className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-400 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-blue-500/25 cursor-pointer text-sm sm:text-base"
                 >
                   {loading && (
@@ -630,6 +697,72 @@ export default function Login() {
                 </button>
               </div>
             </form>
+
+            {/* Google OAuth */}
+            {googleAuthUrl && (
+              <div className="mt-5 space-y-3">
+                <div className="relative" aria-hidden="true">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-slate-200" />
+                  </div>
+                  <div className="relative flex justify-center">
+                    <span className="bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      atau
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href={googleAuthUrl}
+                  aria-disabled={loading || oauthLoading}
+                  onClick={(e) => {
+                    if (loading || oauthLoading) e.preventDefault();
+                  }}
+                  className={`w-full inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200 ${
+                    loading || oauthLoading
+                      ? "pointer-events-none opacity-60"
+                      : ""
+                  }`}
+                >
+                  <svg
+                    className="h-5 w-5 shrink-0"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#4285F4"
+                      d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.1A11.99 11.99 0 0 0 12 24z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.27 14.28a7.2 7.2 0 0 1 0-4.56v-3.1H1.29a12 12 0 0 0 0 10.76l3.98-3.1z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.62l3.98 3.1C6.22 6.86 8.87 4.75 12 4.75z"
+                    />
+                  </svg>
+                  Masuk dengan Google
+                </a>
+
+                <p className="text-center text-[11px] text-slate-400">
+                  Khusus akun Google @unikom.ac.id
+                </p>
+
+                {oauthLoading && (
+                  <p
+                    role="status"
+                    className="text-center text-xs font-medium text-blue-700"
+                  >
+                    Menghubungkan akun Google...
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Links Section */}
             <div className="mt-6 pt-5 border-t border-slate-100 text-center space-y-3">

@@ -13,6 +13,7 @@ import { historiPath } from "@/features/praktikum/constants";
 import CategorySelect from "@/components/ui/CategorySelect";
 import ExportCsvPanel from "@/components/ui/ExportCsvPanel";
 import StatusBadge from "@/components/ui/StatusBadge";
+import ApprovalBadge from "@/components/ui/ApprovalBadge";
 import TablePage from "@/components/ui/TablePage";
 import { useNavigate } from "react-router-dom";
 
@@ -52,7 +53,15 @@ function PraktikumHistoryView({
 
   const columns = HISTORY_COLUMNS.map((c) => {
     if (c.key === "status")
-      return { ...c, render: (v) => <StatusBadge value={v} /> };
+      return {
+        ...c,
+        render: (v, row) => (
+          <div className="flex flex-col items-start gap-1">
+            <StatusBadge value={v} />
+            <ApprovalBadge value={row.persetujuan} />
+          </div>
+        ),
+      };
     if (c.key === "ttd")
       return {
         ...c,

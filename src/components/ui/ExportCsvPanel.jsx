@@ -3,15 +3,18 @@ import {
   downloadCsv,
   filterRowsByDateRange,
 } from "@/features/praktikum/helpers";
+import { APPROVAL_LABELS } from "@/features/praktikum/constants";
 
 const CSV_HEADER = [
   "tanggal",
+  "pertemuan",
   "kelas",
   "waktu",
   "dosen",
   "asisten",
   "tindak_lanjut",
   "status",
+  "persetujuan",
   "ttd_url",
 ];
 
@@ -46,12 +49,14 @@ export default function ExportCsvPanel({
       CSV_HEADER,
       filtered.map((row) => [
         row.tgl || "",
+        row.pertemuan ?? "",
         row.kelas || "",
         row.waktu || "",
         row.dosen || "",
         typeof row.asisten === "string" ? row.asisten : "",
         row.tindak_lanjut || "",
         row.statusText || "",
+        APPROVAL_LABELS[row.persetujuan] || "",
         row.ttdUrl || "",
       ]),
     );

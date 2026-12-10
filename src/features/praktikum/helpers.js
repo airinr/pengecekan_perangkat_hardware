@@ -1,5 +1,17 @@
 import { API_BASE } from "@/lib/apiClient";
-import { STATUS_COMPLETE, STATUS_INCOMPLETE } from "./constants";
+import {
+  APPROVAL_APPROVED,
+  APPROVAL_PENDING,
+  APPROVAL_REJECTED,
+  STATUS_COMPLETE,
+  STATUS_INCOMPLETE,
+} from "./constants";
+
+const APPROVAL_VALUES = [
+  APPROVAL_PENDING,
+  APPROVAL_APPROVED,
+  APPROVAL_REJECTED,
+];
 
 export function toAbsoluteUrl(v) {
   if (!v || typeof v !== "string") return "";
@@ -78,6 +90,16 @@ export function getDosenName(h) {
     h?.lecturer ??
     ""
   );
+}
+
+export function getPertemuan(h) {
+  const v = h?.pertemuan;
+  return v === null || v === undefined ? "" : v;
+}
+
+export function getApprovalStatus(h) {
+  const v = String(h?.status_approval ?? "").toLowerCase();
+  return APPROVAL_VALUES.includes(v) ? v : "";
 }
 
 export function computeStatus(details) {
@@ -167,6 +189,8 @@ export function humanizeError(raw = "") {
     return "Terjadi kesalahan di server. Coba beberapa saat lagi.";
   if (msg.includes("tanggal"))
     return "Tanggal wajib diisi. Pilih tanggal pelaksanaan terlebih dahulu.";
+  if (msg.includes("pertemuan"))
+    return "Pertemuan wajib diisi dengan angka bulat 1 sampai 16.";
   if (msg.includes("dosen")) return "Pilih dosen terlebih dahulu.";
   if (msg.includes("kelas")) return "Pilih kelas terlebih dahulu.";
   if (msg.includes("waktu")) return "Isi waktu mulai terlebih dahulu (HH:MM).";

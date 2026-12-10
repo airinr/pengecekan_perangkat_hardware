@@ -204,6 +204,52 @@ export default function NavbarAdmin({
         <span>Dashboard</span>
       </NavLink>
 
+      <NavLink
+        to="/admin/persetujuan"
+        className={({ isActive }) =>
+          `${navLinkBase} ${isActive ? navLinkActive : ""}`
+        }
+      >
+        {/* Persetujuan laporan */}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="h-5 w-5"
+          aria-hidden
+        >
+          <path
+            fillRule="evenodd"
+            d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+            clipRule="evenodd"
+          />
+        </svg>
+        <span>Persetujuan</span>
+      </NavLink>
+
+      <NavLink
+        to="/admin/absensi"
+        className={({ isActive }) =>
+          `${navLinkBase} ${isActive ? navLinkActive : ""}`
+        }
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="h-5 w-5"
+          aria-hidden
+        >
+          <path
+            fillRule="evenodd"
+            d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3a.75.75 0 0 1 1.5 0v1.5h.75a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3v-12a3 3 0 0 1 3-3h.75V3a.75.75 0 0 1 .75-.75Zm13.5 9H3.75v8.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V11.25Z"
+            clipRule="evenodd"
+          />
+          <path d="M15.53 13.47a.75.75 0 0 1 0 1.06l-3.75 3.75a.75.75 0 0 1-1.06 0l-1.875-1.875a.75.75 0 1 1 1.06-1.06l1.345 1.345 3.22-3.22a.75.75 0 0 1 1.06 0Z" />
+        </svg>
+        <span>Absensi</span>
+      </NavLink>
+
       {/* Perangkat */}
       <Dropdown
         sectionPrefix="laboratorium"

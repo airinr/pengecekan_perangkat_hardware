@@ -41,6 +41,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
 
   const [header, setHeader] = useState({
     tanggal: getTodayDate(),
+    pertemuan: "",
     idDosen: "",
     idKelas: "",
     asisten: getCurrentUserName(),
@@ -286,6 +287,14 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     if (!labCode) return openError("LAB tidak ditemukan di URL.");
     if (!kodePraktikum) return openError("KODE praktikum tidak ditemukan di URL.");
     if (!header.tanggal) return openError("tanggal");
+    if (header.pertemuan === "") return openError("pertemuan");
+    const pertemuanNum = Number(header.pertemuan);
+    if (
+      !Number.isInteger(pertemuanNum) ||
+      pertemuanNum < 1 ||
+      pertemuanNum > 16
+    )
+      return openError("pertemuan");
     if (!header.idDosen) return openError("Pilih dosen pembina praktikum.");
     if (!header.idKelas) return openError("Pilih kelas praktikum.");
     if (!header.waktuMulai) return openError("Isi waktu mulai praktikum.");
@@ -326,6 +335,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     fd.append("waktu", waktuWithSeconds);
     fd.append("idKelas", header.idKelas);
     fd.append("tanggal", header.tanggal);
+    fd.append("pertemuan", String(pertemuanNum));
     fd.append("idDosen", header.idDosen);
     fd.append("tindakLanjut", tindakLanjut.trim());
     fd.append("asisten", header.asisten || getCurrentUserName());
@@ -337,7 +347,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
       await apiUpload(`/praktikum/addPraktikum/${labCode}/${kodePraktikum}`, fd);
       await showSuccessAlert(
         "Laporan Berhasil Terkirim!",
-        "Data pemeriksaan praktikum telah tersimpan di sistem.",
+        "Laporan tersimpan dan menunggu persetujuan admin.",
       );
       setTindakLanjut("");
       setFotoFile(null);
@@ -412,6 +422,31 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                 type="date"
                 value={header.tanggal}
                 onChange={(e) => setHeader((h) => ({ ...h, tanggal: e.target.value }))}
+                className="w-full h-11 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            {/* Pertemuan */}
+            <div>
+              <label
+                htmlFor="pertemuan"
+                className="block text-xs font-medium text-slate-300 mb-1.5"
+              >
+                Pertemuan <span className="text-rose-400">*</span>
+              </label>
+              <input
+                id="pertemuan"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={16}
+                step={1}
+                required
+                value={header.pertemuan}
+                onChange={(e) =>
+                  setHeader((h) => ({ ...h, pertemuan: e.target.value }))
+                }
+                placeholder="1-16"
                 className="w-full h-11 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -664,7 +699,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                       <button
                         type="button"
                         onClick={() => handleStepCount(r.id, -1)}
-                        className="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-white/10"
+                        className="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-white/10"
                         aria-label="Kurangi"
                       >
                         -
@@ -676,13 +711,13 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                         value={r.akhir}
                         onChange={(e) => handleRowChange(r.id, "akhir", e.target.value)}
                         placeholder={r.awal !== "" ? String(r.awal) : "0"}
-                        className="flex-1 h-11 text-center rounded-xl border border-slate-700 bg-slate-900 text-lg font-bold text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="flex-1 min-w-0 h-11 text-center rounded-xl border border-slate-700 bg-slate-900 text-lg font-bold text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
 
                       <button
                         type="button"
                         onClick={() => handleStepCount(r.id, 1)}
-                        className="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-white/10"
+                        className="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-white/10"
                         aria-label="Tambah"
                       >
                         +

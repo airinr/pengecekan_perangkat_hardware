@@ -21,6 +21,7 @@ import PraktikumHistory from "@/pages/assistant/PraktikumHistory";
 import PraktikumForm from "@/pages/assistant/PraktikumForm";
 import HistoryDetail from "@/pages/assistant/HistoryDetail";
 import PerangkatLab from "@/pages/assistant/PerangkatLab";
+import Absen from "@/pages/assistant/Absen";
 
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
@@ -36,6 +37,8 @@ import AdminLabDetail from "@/pages/admin/AdminLabDetail";
 import DaftarDosen from "@/pages/admin/DaftarDosen";
 import DaftarKelas from "@/pages/admin/DaftarKelas";
 import MasterBarang from "@/pages/admin/MasterBarang";
+import PersetujuanPelaporan from "@/pages/admin/PersetujuanPelaporan";
+import AbsensiAsisten from "@/pages/admin/AbsensiAsisten";
 
 // ---- Legacy redirect: /perangkatlab?lab=609|610 -> /perangkat/:labId ----
 function LegacyPerangkatRedirect() {
@@ -127,6 +130,14 @@ function App() {
                 </RequireAuth>
               }
             />
+            <Route
+              path="/absen"
+              element={
+                <RequireAuth allowRoles={["asisten"]}>
+                  <Absen />
+                </RequireAuth>
+              }
+            />
 
             {/* Admin */}
             <Route
@@ -134,6 +145,22 @@ function App() {
               element={
                 <RequireAuth allowRoles={["admin"]}>
                   <DashboardAdmin />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/persetujuan"
+              element={
+                <RequireAuth allowRoles={["admin"]}>
+                  <PersetujuanPelaporan />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/absensi"
+              element={
+                <RequireAuth allowRoles={["admin"]}>
+                  <AbsensiAsisten />
                 </RequireAuth>
               }
             />
