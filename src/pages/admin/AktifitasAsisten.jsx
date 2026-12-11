@@ -157,12 +157,12 @@ export default function AktifitasAsisten() {
   return (
     <div className="p-3 sm:p-4 space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold text-white">
+        <h1 className="text-xl font-semibold text-ink">
           Aktivitas Asisten — {nim}
         </h1>
         <button
           onClick={() => navigate(-1)}
-          className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-slate-100 hover:bg-white/10"
+          className="rounded-lg border border-hairline/15 bg-hairline/5 px-3 py-2 text-sm text-slate-100 hover:bg-hairline/10"
         >
           Kembali
         </button>

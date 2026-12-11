@@ -7,7 +7,7 @@ export default function DashboardAsisten() {
   return (
     <div className="relative min-h-[calc(100dvh-3.5rem)] w-full overflow-x-hidden md:min-h-dvh">
       {/* === FULL BLACK BACKGROUND === */}
-      <div className="fixed inset-0 -z-50 bg-black" />
+      <div className="fixed inset-0 -z-50 bg-slate-950" />
 
       {/* Page container */}
       <div className="mx-auto w-full max-w-4xl px-4 py-6 text-slate-100">
@@ -73,7 +73,7 @@ export default function DashboardAsisten() {
             <img
               src={jadwalImg}
               alt="Jadwal"
-              className="w-full max-w-3xl rounded-2xl border border-white/10 object-contain"
+              className="w-full max-w-3xl rounded-2xl border border-hairline/10 object-contain"
             />
           </div>
         </section>
@@ -91,7 +91,7 @@ function QuickAction({ to, title, desc, tone = "primary", badge }) {
     secondary:
       "bg-gradient-to-br from-sky-500 to-cyan-500 text-white hover:shadow-lg",
     outline:
-      "bg-slate-900/70 text-slate-100 border border-white/10 hover:bg-slate-900",
+      "bg-slate-900/70 text-slate-100 border border-hairline/10 hover:bg-slate-900",
   };
 
   return (
@@ -106,7 +106,7 @@ function QuickAction({ to, title, desc, tone = "primary", badge }) {
           <p className="mt-1 text-sm opacity-90">{desc}</p>
         </div>
         {badge && (
-          <span className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold tracking-wide">
+          <span className="rounded-full bg-hairline/20 px-2.5 py-1 text-xs font-semibold tracking-wide">
             {badge}
           </span>
         )}
@@ -147,7 +147,7 @@ function CardPerangkat({ lab, to, subtitle, tone = "blue" }) {
     <Link
       to={to}
       role="button"
-      className="group block w-full rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur shadow-sm hover:shadow-md transition overflow-hidden"
+      className="group block w-full rounded-2xl border border-hairline/10 bg-slate-900/70 backdrop-blur shadow-sm hover:shadow-md transition overflow-hidden"
     >
       <div className={`h-2 w-full bg-gradient-to-r ${toneGrad}`} />
       <div className="p-5">
@@ -158,7 +158,7 @@ function CardPerangkat({ lab, to, subtitle, tone = "blue" }) {
               <p className="text-xs mt-0.5 text-slate-400">{subtitle}</p>
             )}
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ring-1 ring-white/10 group-hover:bg-slate-800 transition">
+          <span className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ring-1 ring-hairline/10 group-hover:bg-slate-800 transition">
             Buka
             <svg
               className="size-3.5 translate-x-0 group-hover:translate-x-0.5 transition-transform"

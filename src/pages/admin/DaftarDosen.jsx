@@ -887,7 +887,7 @@ export default function DaftarDosen() {
       <div className="px-3 sm:px-4 pt-3 pb-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-white">Data Dosen</h1>
+            <h1 className="text-2xl font-bold text-ink">Data Dosen</h1>
             <p className="text-slate-400 text-sm">
               Kelola data dosen dan kelas per dosen.
             </p>
@@ -939,7 +939,7 @@ export default function DaftarDosen() {
               type="button"
               onClick={fetchDosen}
               disabled={loading}
-              className="rounded-xl bg-slate-700 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
+              className="rounded-xl bg-slate-700 px-3 py-2 text-xs font-semibold text-ink hover:bg-slate-600 disabled:opacity-60"
             >
               {loading ? "Muat..." : "Refresh"}
             </button>
@@ -952,7 +952,7 @@ export default function DaftarDosen() {
         <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
             <div className="text-xs text-slate-400">Total Dosen</div>
-            <div className="text-2xl font-semibold text-white">
+            <div className="text-2xl font-semibold text-ink">
               {totalDosen}
             </div>
           </div>
@@ -975,9 +975,9 @@ export default function DaftarDosen() {
 
       {/* Toolbar + FULL-WIDTH TABLE */}
       <div className="px-0 md:px-4 pb-4">
-        <div className="rounded-none md:rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur">
+        <div className="rounded-none md:rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center gap-3 p-4 border-b border-white/10">
+          <div className="flex flex-wrap items-center gap-3 p-4 border-b border-hairline/10">
             <div className="relative w-full md:max-w-sm">
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                 🔎
@@ -1016,7 +1016,7 @@ export default function DaftarDosen() {
                   {filtered.map((row) => (
                     <tr
                       key={row.id}
-                      className="border-t border-slate-800 hover:bg-white/5"
+                      className="border-t border-slate-800 hover:bg-hairline/5"
                     >
                       <td className="px-4 py-2 text-slate-100">{row.no}</td>
                       <td className="px-4 py-2 text-slate-100">{row.nama}</td>
@@ -1033,7 +1033,7 @@ export default function DaftarDosen() {
                           <button
                             type="button"
                             onClick={() => openDetailModal(row)}
-                            className="rounded-lg bg-slate-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
+                            className="rounded-lg bg-slate-600 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-700"
                           >
                             Detail
                           </button>
@@ -1079,7 +1079,7 @@ export default function DaftarDosen() {
                   <button
                     onClick={fetchDosen}
                     disabled={loading}
-                    className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
+                    className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-600 disabled:opacity-60"
                   >
                     {loading ? "Muat…" : "Refresh"}
                   </button>
@@ -1101,19 +1101,19 @@ export default function DaftarDosen() {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={addModalRef}
-            className="relative z-[106] w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[106] w-full max-w-md rounded-2xl border border-hairline/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <h2
                 id="modal-addquick-title"
-                className="text-lg font-semibold text-white"
+                className="text-lg font-semibold text-ink"
               >
                 Tambah Dosen
               </h2>
               <button
                 type="button"
                 onClick={closeAddQuickModal}
-                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-ink"
                 aria-label="Tutup"
                 title="Tutup"
               >
@@ -1159,7 +1159,7 @@ export default function DaftarDosen() {
                 <button
                   type="button"
                   onClick={() => setAddForm({ namaDosen: "" })}
-                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600"
+                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-600"
                 >
                   Reset
                 </button>
@@ -1180,16 +1180,16 @@ export default function DaftarDosen() {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={modalRef}
-            className="relative z-[101] w-full max-w-lg rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[101] w-full max-w-lg rounded-2xl border border-hairline/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
-              <h2 id="modal-title" className="text-lg font-semibold text-white">
+              <h2 id="modal-title" className="text-lg font-semibold text-ink">
                 {isEditing ? "Edit Dosen" : "Tambah Dosen"}
               </h2>
               <button
                 type="button"
                 onClick={closeModal}
-                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-ink"
                 aria-label="Tutup"
                 title="Tutup"
               >
@@ -1232,7 +1232,7 @@ export default function DaftarDosen() {
                 <button
                   type="button"
                   onClick={() => setForm({ nama: "" })}
-                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600"
+                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-600"
                 >
                   Reset
                 </button>
@@ -1253,19 +1253,19 @@ export default function DaftarDosen() {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={classModalRef}
-            className="relative z-[111] w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[111] w-full max-w-md rounded-2xl border border-hairline/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <h2
                 id="modal-class-title"
-                className="text-lg font-semibold text-white"
+                className="text-lg font-semibold text-ink"
               >
                 Tambah Kelas
               </h2>
               <button
                 type="button"
                 onClick={closeClassModal}
-                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-ink"
                 aria-label="Tutup"
                 title="Tutup"
               >
@@ -1327,7 +1327,7 @@ export default function DaftarDosen() {
                   <button
                     type="button"
                     onClick={fetchKelasOptions}
-                    className="shrink-0 rounded-xl bg-slate-700 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-600"
+                    className="shrink-0 rounded-xl bg-slate-700 px-3 py-2 text-xs font-semibold text-ink hover:bg-slate-600"
                     title="Refresh daftar kelas"
                   >
                     Refresh
@@ -1384,7 +1384,7 @@ export default function DaftarDosen() {
                       semester: "Ganjil",
                     })
                   }
-                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600"
+                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-600"
                 >
                   Reset
                 </button>
@@ -1405,19 +1405,19 @@ export default function DaftarDosen() {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={detailModalRef}
-            className="relative z-[121] w-full max-w-lg rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[121] w-full max-w-lg rounded-2xl border border-hairline/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <h2
                 id="modal-detail-title"
-                className="text-lg font-semibold text-white"
+                className="text-lg font-semibold text-ink"
               >
                 Detail Dosen
               </h2>
               <button
                 type="button"
                 onClick={closeDetailModal}
-                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-ink"
                 aria-label="Tutup"
                 title="Tutup"
               >
@@ -1472,7 +1472,7 @@ export default function DaftarDosen() {
                     type="button"
                     onClick={refreshDetailKelas}
                     disabled={detailLoading}
-                    className="w-full rounded-xl bg-slate-700 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
+                    className="w-full rounded-xl bg-slate-700 px-3 py-2 text-sm font-semibold text-ink hover:bg-slate-600 disabled:opacity-60"
                     title="Muat kelas dosen"
                   >
                     {detailLoading ? "Memuat…" : "Muat"}
@@ -1507,7 +1507,7 @@ export default function DaftarDosen() {
               <button
                 type="button"
                 onClick={closeDetailModal}
-                className="rounded-xl bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600"
+                className="rounded-xl bg-slate-700 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-600"
               >
                 Tutup
               </button>

@@ -96,7 +96,7 @@ export default function Absen() {
     <div className="px-3 sm:px-6 lg:px-8 pt-3 pb-10">
       <div className="max-w-3xl">
         <div className="mb-5">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">
             Absen Harian
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-400">
@@ -105,14 +105,14 @@ export default function Absen() {
         </div>
 
         {checking ? (
-          <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 text-sm text-slate-300">
+          <div className="rounded-2xl border border-hairline/10 bg-slate-900/60 p-6 text-sm text-slate-300">
             Memeriksa absen hari ini…
           </div>
         ) : todayRecord ? (
-          <div className="rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur p-6 shadow-xl">
+          <div className="rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur p-6 shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-base sm:text-lg font-semibold text-white">
+                <h2 className="text-base sm:text-lg font-semibold text-ink">
                   Absen hari ini sudah tercatat
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-slate-400">
@@ -126,7 +126,7 @@ export default function Absen() {
               </span>
             </div>
 
-            <div className="mt-4 rounded-xl border border-white/10 bg-slate-950/60 p-4">
+            <div className="mt-4 rounded-xl border border-hairline/10 bg-slate-950/60 p-4">
               <div className="text-xs uppercase tracking-wide text-slate-400">
                 {todayRecord.status === ABSEN_HADIR
                   ? "Kegiatan"
@@ -151,7 +151,7 @@ export default function Absen() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur p-6 shadow-xl"
+            className="rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur p-6 shadow-xl"
           >
             <fieldset>
               <legend className="text-sm font-semibold text-slate-200">
@@ -169,7 +169,7 @@ export default function Absen() {
                           ? isOptionHadir
                             ? "border-emerald-500/60 bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/40"
                             : "border-rose-500/60 bg-rose-500/10 ring-1 ring-inset ring-rose-500/40"
-                          : "border-white/10 bg-slate-950/50 hover:bg-slate-800/60"
+                          : "border-hairline/10 bg-slate-950/50 hover:bg-slate-800/60"
                       }`}
                     >
                       <input
@@ -212,7 +212,7 @@ export default function Absen() {
                         )}
                       </span>
                       <span>
-                        <span className="block text-sm font-semibold text-white">
+                        <span className="block text-sm font-semibold text-ink">
                           {option.label}
                         </span>
                         <span className="block text-xs text-slate-400">

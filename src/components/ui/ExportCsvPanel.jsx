@@ -65,12 +65,12 @@ export default function ExportCsvPanel({
   };
 
   return (
-    <div className="mb-4 rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur overflow-hidden transition-all">
+    <div className="mb-4 rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur overflow-hidden transition-all">
       {/* Collapsible Accordion Header */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full p-4 flex items-center justify-between text-left hover:bg-white/5 transition"
+        className="w-full bg-transparent p-4 flex items-center justify-between text-left hover:bg-hairline/5 transition"
       >
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-emerald-600/20 text-emerald-400 grid place-items-center border border-emerald-500/20">
@@ -100,7 +100,7 @@ export default function ExportCsvPanel({
 
       {/* Accordion Body */}
       {isOpen && (
-        <div className="p-4 pt-1 border-t border-white/5 animate-fade-in">
+        <div className="p-4 pt-1 border-t border-hairline/5 animate-fade-in">
           <form
             onSubmit={handleExport}
             className="flex flex-col gap-3 sm:flex-row sm:items-end"

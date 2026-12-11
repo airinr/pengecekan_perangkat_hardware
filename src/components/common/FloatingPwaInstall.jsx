@@ -78,7 +78,7 @@ export default function FloatingPwaInstall() {
   // Tampilan minimized (floating action button kecil)
   if (isMinimized) {
     return (
-      <div className="fixed bottom-4 right-4 z-40">
+      <div data-theme="dark" className="fixed bottom-4 right-4 z-40">
         <button
           type="button"
           onClick={() => {
@@ -106,7 +106,7 @@ export default function FloatingPwaInstall() {
   }
 
   return (
-    <>
+    <div data-theme="dark">
       {/* Floating Card */}
       <aside
         aria-label="Promosi Instalasi Aplikasi"
@@ -226,6 +226,6 @@ export default function FloatingPwaInstall() {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

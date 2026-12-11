@@ -1,47 +1,69 @@
 import Swal from "sweetalert2";
 
-// Base styling matching project theme (Slate 900 / dark mode)
-const swalCustomTheme = {
-  background: "#0f172a", // slate-900
-  color: "#f8fafc", // slate-50
-  backdrop: "rgba(0, 0, 0, 0.75)",
-  customClass: {
-    popup: "rounded-2xl border border-white/10 shadow-2xl",
-    title: "text-lg sm:text-xl font-bold text-white",
-    htmlContainer: "text-xs sm:text-sm text-slate-300 leading-relaxed",
-    confirmButton:
-      "rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-md active:scale-95 transition",
-    cancelButton:
-      "rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 active:scale-95 transition",
-  },
+// Popup SweetAlert dirender di <body>, jadi warnanya dibaca saat alert dibuka,
+// bukan saat modul dievaluasi. Class memakai token semantik (ink/surface/line)
+// yang otomatis mengikuti tema gelap/terang.
+const isLightTheme = () =>
+  typeof document !== "undefined" &&
+  document.documentElement.dataset.theme === "light";
+
+const popupColors = () =>
+  isLightTheme()
+    ? {
+        background: "#ffffff",
+        color: "#0f172a", // ink terang
+      }
+    : {
+        background: "#0f172a", // slate-900
+        color: "#f8fafc", // slate-50
+      };
+
+const modalBackdrop = () =>
+  isLightTheme() ? "rgba(15, 23, 42, 0.45)" : "rgba(0, 0, 0, 0.75)";
+
+const swalCustomClass = {
+  popup: "rounded-2xl border border-line shadow-2xl",
+  title: "text-lg sm:text-xl font-bold text-ink",
+  htmlContainer: "text-xs sm:text-sm text-ink-muted leading-relaxed",
+  confirmButton:
+    "rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-md active:scale-95 transition",
+  cancelButton:
+    "rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-surface-raised hover:bg-line text-ink border border-line active:scale-95 transition",
 };
+
+const swalTheme = () => ({
+  ...popupColors(),
+  backdrop: modalBackdrop(),
+  customClass: swalCustomClass,
+});
 
 /**
  * Toast Notification (Pojok Kanan Atas)
  */
-export const Toast = Swal.mixin({
-  toast: true,
-  position: "top-end",
-  showConfirmButton: false,
-  timer: 3500,
-  timerProgressBar: true,
-  background: "#0f172a",
-  color: "#f8fafc",
-  customClass: {
-    popup: "rounded-xl border border-white/10 shadow-xl",
-  },
-  didOpen: (toast) => {
-    toast.onmouseenter = Swal.stopTimer;
-    toast.onmouseleave = Swal.resumeTimer;
-  },
-});
+export const Toast = {
+  fire: (options) =>
+    Swal.mixin({
+      toast: true,
+      position: "top-end",
+      showConfirmButton: false,
+      timer: 3500,
+      timerProgressBar: true,
+      backdrop: false,
+      ...popupColors(),
+      customClass: { popup: "rounded-xl border border-line shadow-xl" },
+      didOpen: (toast) => {
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+      },
+    }).fire(options),
+};
 
 /**
  * Modal Alert Sukses
  */
 export const showSuccessAlert = (title = "Berhasil!", text = "") => {
   return Swal.fire({
-    ...swalCustomTheme,
+    ...swalTheme(),
     icon: "success",
     title,
     text,
@@ -55,7 +77,7 @@ export const showSuccessAlert = (title = "Berhasil!", text = "") => {
  */
 export const showErrorAlert = (title = "Terjadi Kesalahan", text = "") => {
   return Swal.fire({
-    ...swalCustomTheme,
+    ...swalTheme(),
     icon: "error",
     title,
     text,
@@ -69,7 +91,7 @@ export const showErrorAlert = (title = "Terjadi Kesalahan", text = "") => {
  */
 export const showWarningAlert = (title = "Peringatan", text = "") => {
   return Swal.fire({
-    ...swalCustomTheme,
+    ...swalTheme(),
     icon: "warning",
     title,
     text,
@@ -89,13 +111,12 @@ export const showConfirmDialog = async ({
   icon = "warning",
 } = {}) => {
   const result = await Swal.fire({
-    ...swalCustomTheme,
+    ...swalTheme(),
     title,
     text,
     icon,
     showCancelButton: true,
     confirmButtonColor: "#e11d48", // rose-600
-    cancelButtonColor: "#334155", // slate-700
     confirmButtonText,
     cancelButtonText,
     reverseButtons: true,

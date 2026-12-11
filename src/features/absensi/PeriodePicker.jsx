@@ -6,7 +6,7 @@ import {
 } from "@/features/absensi/constants";
 
 const selectClass =
-  "appearance-none rounded-xl border border-slate-700 bg-slate-950 pl-3 pr-9 py-2 text-xs sm:text-sm text-slate-100 [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed";
+  "appearance-none rounded-xl border border-slate-700 bg-slate-950 pl-3 pr-9 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed";
 
 function SelectChevron() {
   return (

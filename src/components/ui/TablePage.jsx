@@ -133,7 +133,7 @@ export default function TablePage({
       {/* Header Bar */}
       <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">
             {title}
           </h1>
           {note && (
@@ -164,7 +164,7 @@ export default function TablePage({
 
       {/* Filter & Search Bar */}
       {enableSearch && (
-        <div className="mb-4 rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur p-3 sm:p-4">
+        <div className="mb-4 rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur p-3 sm:p-4">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
             {/* Search Input */}
             <div className="lg:col-span-2">
@@ -230,9 +230,9 @@ export default function TablePage({
           </div>
 
           {/* Result Info Pill */}
-          <div className="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mt-2.5 pt-2 border-t border-hairline/5 flex items-center justify-between text-[11px] text-slate-400">
             <span>
-              Menampilkan <strong className="text-white">{filteredRows.length}</strong> dari {rows.length} catatan
+              Menampilkan <strong className="text-ink">{filteredRows.length}</strong> dari {rows.length} catatan
             </span>
             {isFiltered && (
               <span className="text-blue-400 font-medium">Filter aktif</span>

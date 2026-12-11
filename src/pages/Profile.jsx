@@ -212,12 +212,12 @@ export default function Profile() {
   ];
 
   return (
-    <div className="w-full min-h-[calc(100dvh-3.5rem)] bg-black text-slate-100 md:min-h-dvh">
-      <div className="fixed inset-0 -z-10 bg-black" />
+    <div className="w-full min-h-[calc(100dvh-3.5rem)] bg-slate-950 text-slate-100 md:min-h-dvh">
+      <div className="fixed inset-0 -z-10 bg-slate-950" />
       <div className="fixed inset-0 -z-10 bg-gradient-to-r from-blue-600/30 via-indigo-600/20 to-cyan-500/10" />
 
       <section className="w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-6">
-        <div className="w-full rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 shadow-xl">
+        <div className="w-full rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 shadow-xl">
           {loading && (
             <div className="mb-4 text-sm text-slate-300">Memuat profil…</div>
           )}
@@ -260,19 +260,19 @@ export default function Profile() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-xl border border-white/10 p-4 bg-slate-900/80">
+            <div className="rounded-xl border border-hairline/10 p-4 bg-slate-900/80">
               <div className="text-xs uppercase tracking-wide text-slate-400">
                 Nama
               </div>
               <div className="mt-1 text-sm">{displayName}</div>
             </div>
-            <div className="rounded-xl border border-white/10 p-4 bg-slate-900/80">
+            <div className="rounded-xl border border-hairline/10 p-4 bg-slate-900/80">
               <div className="text-xs uppercase tracking-wide text-slate-400">
                 NIM
               </div>
               <div className="mt-1 text-sm">{nim}</div>
             </div>
-            <div className="rounded-xl border border-white/10 p-4 bg-slate-900/80">
+            <div className="rounded-xl border border-hairline/10 p-4 bg-slate-900/80">
               <div className="text-xs uppercase tracking-wide text-slate-400">
                 Email
               </div>
@@ -284,7 +284,7 @@ export default function Profile() {
             {/* <button
               type="button"
               onClick={() => navigate("/profile/edit")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium ring-1 ring-white/10 hover:bg-slate-900"
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium ring-1 ring-hairline/10 hover:bg-slate-900"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -321,10 +321,10 @@ export default function Profile() {
         </div>
 
         {currentRole === "asisten" && (
-          <div className="mt-6 w-full rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 shadow-xl">
+          <div className="mt-6 w-full rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
-                <h2 className="text-lg md:text-xl font-bold tracking-tight text-white">
+                <h2 className="text-lg md:text-xl font-bold tracking-tight text-ink">
                   Absensi Saya
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
@@ -356,7 +356,7 @@ export default function Profile() {
                   {absensiRingkasan.tidakHadir}
                 </div>
               </div>
-              <div className="rounded-xl border border-white/10 bg-slate-950/60 p-3">
+              <div className="rounded-xl border border-hairline/10 bg-slate-950/60 p-3">
                 <div className="text-[11px] uppercase tracking-wide text-slate-400">
                   Catatan
                 </div>
@@ -377,7 +377,7 @@ export default function Profile() {
 
             <div className="mt-4">
               {absensiLoading ? (
-                <div className="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-6 text-sm text-slate-300">
+                <div className="rounded-xl border border-hairline/10 bg-slate-950/60 px-4 py-6 text-sm text-slate-300">
                   Memuat absensi…
                 </div>
               ) : (
@@ -394,7 +394,7 @@ export default function Profile() {
       </section>
 
       <div className="w-screen px-4 sm:px-6 lg:px-8 pb-10">
-        <p className="mt-6 text-center text-white/60 text-xs">AP2SC UNIKOM</p>
+        <p className="mt-6 text-center text-ink/60 text-xs">AP2SC UNIKOM</p>
       </div>
 
       {/* Modal konfirmasi logout */}
@@ -404,7 +404,7 @@ export default function Profile() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setShowConfirm(false)}
           />
-          <div className="relative w-full max-w-sm rounded-2xl border border-white/10 bg-slate-900 p-6 shadow-2xl">
+          <div className="relative w-full max-w-sm rounded-2xl border border-hairline/10 bg-slate-900 p-6 shadow-2xl">
             <div className="flex items-start gap-3">
               <div className="h-10 w-10 rounded-full bg-red-600/20 text-red-400 grid place-items-center">
                 <svg
@@ -431,7 +431,7 @@ export default function Profile() {
               <button
                 type="button"
                 onClick={() => setShowConfirm(false)}
-                className="rounded-xl px-4 py-2 text-sm font-medium ring-1 ring-white/10 hover:bg-slate-800"
+                className="rounded-xl px-4 py-2 text-sm font-medium ring-1 ring-hairline/10 hover:bg-slate-800"
               >
                 Batal
               </button>

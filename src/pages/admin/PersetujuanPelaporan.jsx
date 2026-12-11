@@ -30,7 +30,7 @@ import {
 function TabBar({ value, onChange }) {
   return (
     <div
-      className="inline-flex rounded-xl border border-white/10 bg-slate-900/60 p-1"
+      className="inline-flex rounded-xl border border-hairline/10 bg-slate-900/60 p-1"
       role="group"
       aria-label="Filter status persetujuan"
     >

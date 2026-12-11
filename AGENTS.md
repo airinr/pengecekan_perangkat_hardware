@@ -23,6 +23,7 @@
 
 ## Styling
 - Tailwind is loaded via CDN `<script>` in `index.html`, not an npm dependency — utility classes work at runtime; do not add `tailwind.config.js` or PostCSS setup.
+- Theme (gelap/terang): `src/theme.css` holds both CSS-variable palettes; the inline `tailwind.config` in `index.html` maps `slate` and accent shades to those variables. `src/contexts/ThemeContext.jsx` persists `ap2sc.theme` in localStorage and sets `data-theme` on `<html>`; the switch is `src/components/ui/ThemeToggle.jsx`, mounted in `AppSidebar`. Content is authored dark-first, so `slate`/accent shades invert in light mode; use the semantic tokens (`surface`, `surface-raised`, `line`, `ink`, `ink-muted`, `hairline`) for new UI instead of literal `white`/`black`. Do not put `text-white` on a slate surface — use `text-ink`. Brand pages (`Landing`, `Login`, `Register`) and `FloatingPwaInstall` pin `data-theme="dark"`.
 - `src/index.css` is still the Vite template default (dark background, centered `body`) — page components override with their own classes; global CSS changes affect every page.
 
 <!-- antislop:start -->

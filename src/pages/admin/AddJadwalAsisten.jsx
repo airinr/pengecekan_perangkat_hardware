@@ -40,13 +40,13 @@ export default function AddJadwalAsisten() {
   return (
     <div className="p-3 sm:p-4 space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-white">
+        <h1 className="text-xl font-semibold text-ink">
           Tambah Jadwal Asisten
         </h1>
         <button
           type="button"
           onClick={() => navigate("/jadwal_asisten")}
-          className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600"
+          className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-600"
         >
           Kembali
         </button>

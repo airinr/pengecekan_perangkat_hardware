@@ -574,7 +574,7 @@ export default function AdminLab609() {
       {/* ===== Header + Actions ===== */}
       <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-white">Perangkat Laboratorium 609</h1>
+          <h1 className="text-xl font-bold text-ink">Perangkat Laboratorium 609</h1>
           <p className="text-xs text-slate-400">
             Pantau stok dan kondisi perangkat per laboratorium.
           </p>
@@ -588,7 +588,7 @@ export default function AdminLab609() {
               if (!slug) return;
               navigate(praktikumPath("609", slug));
             }}
-            className="h-8 max-w-[13rem] rounded-lg border border-white/15 bg-slate-900/60 px-2 text-xs text-slate-100"
+            className="h-8 max-w-[13rem] rounded-lg border border-hairline/15 bg-slate-900/60 px-2 text-xs text-slate-100"
           >
             <option value="" disabled>
               Buat laporan…
@@ -623,7 +623,7 @@ export default function AdminLab609() {
           </button>
           <button
             onClick={fetchLabData}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-700 px-2.5 py-1.5 text-xs font-medium text-white shadow hover:bg-slate-600 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-slate-400/60"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-700 px-2.5 py-1.5 text-xs font-medium text-ink shadow hover:bg-slate-600 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-slate-400/60"
             aria-busy={loading}
           >
             {loading ? "Memuat…" : "Refresh"}
@@ -649,7 +649,7 @@ export default function AdminLab609() {
       <div
         role="tablist"
         aria-label="Data laboratorium"
-        className="flex shrink-0 items-center gap-1 border-b border-white/10"
+        className="flex shrink-0 items-center gap-1 border-b border-hairline/10"
       >
         <button
           type="button"
@@ -658,7 +658,7 @@ export default function AdminLab609() {
           onClick={() => setActiveTab("inventory")}
           className={`rounded-t-lg px-3 py-1.5 text-xs font-semibold transition ${
             activeTab === "inventory"
-              ? "bg-slate-800 text-white"
+              ? "border-b-2 border-blue-500 bg-transparent text-ink"
               : "bg-transparent text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -671,7 +671,7 @@ export default function AdminLab609() {
           onClick={() => setActiveTab("reports")}
           className={`flex items-center gap-1.5 rounded-t-lg px-3 py-1.5 text-xs font-semibold transition ${
             activeTab === "reports"
-              ? "bg-slate-800 text-white"
+              ? "border-b-2 border-blue-500 bg-transparent text-ink"
               : "bg-transparent text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -785,11 +785,11 @@ export default function AdminLab609() {
           />
 
           {/* Card */}
-          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 shadow-2xl">
+          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-hairline/10 bg-slate-900 shadow-2xl">
             {/* Header gradient */}
             <div className="bg-gradient-to-r from-blue-600/30 via-indigo-600/20 to-violet-600/30 px-6 py-5">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-xl bg-blue-500/20 text-blue-300 grid place-items-center ring-1 ring-white/10">
+                <div className="h-11 w-11 rounded-xl bg-blue-500/20 text-blue-300 grid place-items-center ring-1 ring-hairline/10">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6"
@@ -806,7 +806,7 @@ export default function AdminLab609() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-white">
+                  <h3 className="text-lg font-semibold text-ink">
                     Konfirmasi Perbaikan
                   </h3>
                   <p className="text-xs text-slate-300">
@@ -820,7 +820,7 @@ export default function AdminLab609() {
             <div className="px-6 py-5">
               <p className="text-sm leading-relaxed text-slate-200">
                 Apakah Anda yakin{" "}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-ink">
                   semua perangkat sudah diperbaiki / ditindaklanjuti
                 </span>
                 ?
@@ -828,7 +828,7 @@ export default function AdminLab609() {
 
               {/* Info perangkat */}
               {selectedRow && (
-                <div className="mt-4 rounded-xl border border-white/10 bg-slate-950 px-4 py-3">
+                <div className="mt-4 rounded-xl border border-hairline/10 bg-slate-950 px-4 py-3">
                   <div className="text-[11px] text-slate-400">Perangkat</div>
                   <div className="mt-1 text-sm font-semibold text-slate-100">
                     {selectedRow.nama}
@@ -850,7 +850,7 @@ export default function AdminLab609() {
                     setShowConfirm(false);
                     setSelectedRow(null);
                   }}
-                  className="rounded-xl border border-white/15 px-4 py-2 text-sm text-slate-200 hover:bg-white/5"
+                  className="rounded-xl border border-hairline/15 px-4 py-2 text-sm text-slate-200 hover:bg-hairline/5"
                 >
                   Batal
                 </button>
@@ -879,14 +879,14 @@ export default function AdminLab609() {
             className="absolute inset-0 bg-black/60"
             onClick={() => setShowModal(false)}
           />
-          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-xl">
+          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-hairline/10 bg-slate-900 p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-ink">
                 {mode === "add" ? "Tambah Perangkat" : "Edit Perangkat"}
               </h3>
               <button
                 onClick={() => setShowModal(false)}
-                className="rounded-lg p-1 text-slate-300 hover:bg-white/10"
+                className="rounded-lg p-1 text-slate-300 hover:bg-hairline/10"
                 aria-label="Tutup"
               >
                 ✕
@@ -913,7 +913,7 @@ export default function AdminLab609() {
                       value={form.idBarang}
                       onChange={onChangeForm}
                       disabled={barangLoading || selectableBarang.length === 0}
-                      className="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-sm text-slate-100 disabled:opacity-60"
+                      className="w-full rounded-lg border border-hairline/15 bg-slate-950 px-3 py-2 text-sm text-slate-100 disabled:opacity-60"
                       required
                     >
                       <option value="">
@@ -932,7 +932,7 @@ export default function AdminLab609() {
                     <button
                       type="button"
                       onClick={fetchBarangOptions}
-                      className="shrink-0 rounded-lg bg-slate-700 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-600"
+                      className="shrink-0 rounded-lg bg-slate-700 px-3 py-2 text-xs font-semibold text-ink hover:bg-slate-600"
                       title="Refresh daftar barang"
                     >
                       Refresh
@@ -954,7 +954,7 @@ export default function AdminLab609() {
                       name="nama"
                       value={form.nama}
                       readOnly
-                      className="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-sm text-slate-400"
+                      className="w-full rounded-lg border border-hairline/15 bg-slate-950 px-3 py-2 text-sm text-slate-400"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -968,7 +968,7 @@ export default function AdminLab609() {
                         min="0"
                         value={form.jumlahNormal}
                         onChange={onChangeForm}
-                        className="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+                        className="w-full rounded-lg border border-hairline/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
                         placeholder="0"
                       />
                     </div>
@@ -982,7 +982,7 @@ export default function AdminLab609() {
                         min="0"
                         value={form.jumlahRusak}
                         onChange={onChangeForm}
-                        className="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+                        className="w-full rounded-lg border border-hairline/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
                         placeholder="0"
                       />
                     </div>
@@ -1001,7 +1001,7 @@ export default function AdminLab609() {
                       setEditingId(null);
                     }
                   }}
-                  className="rounded-xl border border-white/15 px-4 py-2 text-sm text-slate-200 hover:bg-white/5"
+                  className="rounded-xl border border-hairline/15 px-4 py-2 text-sm text-slate-200 hover:bg-hairline/5"
                 >
                   Batal
                 </button>
@@ -1024,14 +1024,14 @@ export default function AdminLab609() {
             className="absolute inset-0 bg-black/60"
             onClick={() => setShowDesc(false)}
           />
-          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-xl">
+          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-hairline/10 bg-slate-900 p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-ink">
                 Deskripsi Barang
               </h3>
               <button
                 onClick={() => setShowDesc(false)}
-                className="rounded-lg p-1 text-slate-300 hover:bg-white/10"
+                className="rounded-lg p-1 text-slate-300 hover:bg-hairline/10"
                 aria-label="Tutup"
               >
                 ✕
@@ -1048,7 +1048,7 @@ export default function AdminLab609() {
 
               <div>
                 <div className="text-xs text-slate-400 mb-1">Deskripsi</div>
-                <div className="whitespace-pre-wrap rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+                <div className="whitespace-pre-wrap rounded-lg border border-hairline/10 bg-slate-950 px-3 py-2 text-sm text-slate-100">
                   {descContent.deskripsi || "—"}
                 </div>
                 <p className="mt-2 text-[11px] text-slate-400">
@@ -1062,7 +1062,7 @@ export default function AdminLab609() {
               <button
                 type="button"
                 onClick={() => setShowDesc(false)}
-                className="rounded-xl bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600"
+                className="rounded-xl bg-slate-700 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-600"
               >
                 Tutup
               </button>

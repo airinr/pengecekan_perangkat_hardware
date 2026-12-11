@@ -511,7 +511,7 @@ export default function DaftarKelas() {
             type="button"
             onClick={() => handleDelete(row)}
             disabled={deletingId === row.id}
-            className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+            className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-rose-700 disabled:opacity-60"
           >
             {deletingId === row.id ? "Menghapus..." : "Hapus"}
           </button>
@@ -535,21 +535,21 @@ export default function DaftarKelas() {
       {/* Header */}
       <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-white">Data Kelas</h1>
+          <h1 className="text-xl font-bold text-ink">Data Kelas</h1>
           <p className="text-xs text-slate-400">Kelola daftar kelas.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={openAddModal}
-            className="rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+            className="rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-blue-700"
           >
             + Tambah Kelas
           </button>
           <button
             type="button"
             onClick={handleOpenImport}
-            className="rounded-xl bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+            className="rounded-xl bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-emerald-700"
           >
             ⬆️ Import CSV
           </button>
@@ -557,7 +557,7 @@ export default function DaftarKelas() {
             type="button"
             onClick={fetchKelas}
             disabled={loading}
-            className="rounded-xl bg-slate-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
+            className="rounded-xl bg-slate-700 px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-slate-600 disabled:opacity-60"
           >
             {loading ? "Muat..." : "Refresh"}
           </button>
@@ -581,8 +581,8 @@ export default function DaftarKelas() {
       )}
 
       {/* Toolbar + Table Card */}
-      <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur">
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/10 p-3">
+      <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-hairline/10 bg-slate-900/60 backdrop-blur">
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-hairline/10 p-3">
           <div className="relative w-full md:max-w-sm">
             <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
               🔎
@@ -597,8 +597,8 @@ export default function DaftarKelas() {
             />
           </div>
           <div className="ml-auto flex items-center gap-2 text-xs text-slate-400">
-            <span className="rounded-lg border border-white/10 bg-slate-950/60 px-2 py-1">
-              Total: <strong className="font-semibold text-white">{rows.length}</strong>
+            <span className="rounded-lg border border-hairline/10 bg-slate-950/60 px-2 py-1">
+              Total: <strong className="font-semibold text-ink">{rows.length}</strong>
             </span>
             <span>{filtered.length} ditampilkan</span>
           </div>
@@ -627,16 +627,16 @@ export default function DaftarKelas() {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={modalRef}
-            className="relative z-[101] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[101] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-hairline/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
-              <h2 id="modal-title" className="text-lg font-semibold text-white">
+              <h2 id="modal-title" className="text-lg font-semibold text-ink">
                 {isEditing ? "Edit Kelas" : "Tambah Kelas"}
               </h2>
               <button
                 type="button"
                 onClick={closeModal}
-                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-ink"
                 aria-label="Tutup"
                 title="Tutup"
               >
@@ -672,14 +672,14 @@ export default function DaftarKelas() {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600"
+                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-600"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                  className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-ink hover:bg-blue-700 disabled:opacity-60"
                 >
                   {submitting
                     ? "Menyimpan..."
@@ -704,19 +704,19 @@ export default function DaftarKelas() {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={detailModalRef}
-            className="relative z-[111] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[111] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-hairline/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <h2
                 id="modal-detail-title"
-                className="text-lg font-semibold text-white"
+                className="text-lg font-semibold text-ink"
               >
                 Detail Kelas
               </h2>
               <button
                 type="button"
                 onClick={closeDetailModal}
-                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-ink"
                 aria-label="Tutup"
                 title="Tutup"
               >
@@ -757,7 +757,7 @@ export default function DaftarKelas() {
               <button
                 type="button"
                 onClick={closeDetailModal}
-                className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600"
+                className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-600"
               >
                 Tutup
               </button>
@@ -775,11 +775,11 @@ export default function DaftarKelas() {
           className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto p-4"
         >
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-          <div className="relative z-[121] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl">
+          <div className="relative z-[121] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-hairline/10 bg-slate-900/95 p-5 shadow-2xl">
             <div className="mb-3 flex items-center justify-between">
               <h2
                 id="modal-import-title"
-                className="text-lg font-semibold text-white"
+                className="text-lg font-semibold text-ink"
               >
                 Import Kelas via CSV
               </h2>
@@ -787,7 +787,7 @@ export default function DaftarKelas() {
                 type="button"
                 onClick={handleCloseImport}
                 disabled={importBusy}
-                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-60"
+                className="rounded-md p-1 text-slate-300 hover:bg-slate-800 hover:text-ink disabled:opacity-60"
                 aria-label="Tutup"
                 title="Tutup"
               >
@@ -827,7 +827,7 @@ IF-6`}
                   onChange={(e) =>
                     e.target.files?.[0] && handleImportCsv(e.target.files[0])
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-sm file:text-white hover:file:bg-slate-600"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-sm file:text-ink hover:file:bg-slate-600"
                 />
                 {importFileName && (
                   <div className="mt-1 text-xs text-slate-400">
@@ -839,7 +839,7 @@ IF-6`}
               <div className="grid grid-cols-3 rounded-xl border border-slate-800 bg-slate-900">
                 <div className="p-3">
                   <div className="text-xs text-slate-400">Total</div>
-                  <div className="text-white font-semibold">
+                  <div className="text-ink font-semibold">
                     {importStats.total}
                   </div>
                 </div>
@@ -880,7 +880,7 @@ IF-6`}
                   type="button"
                   onClick={handleCloseImport}
                   disabled={importBusy}
-                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
+                  className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-600 disabled:opacity-60"
                 >
                   Tutup
                 </button>

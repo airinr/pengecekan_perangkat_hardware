@@ -5,7 +5,7 @@ import gear_logo from "../assets/images/logo_landing.png";
 
 export default function Landing() {
   return (
-    <div className="min-h-[100dvh] w-full bg-gradient-to-b from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-x-hidden flex flex-col font-sans">
+    <div data-theme="dark" className="min-h-[100dvh] w-full bg-gradient-to-b from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-x-hidden flex flex-col font-sans">
       {/* Background Ambient Ornaments */}
       <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
       <div className="pointer-events-none absolute top-1/2 -right-24 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl" />

@@ -287,7 +287,7 @@ export default function MasterBarang() {
         {/* Header */}
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-white">Master Barang</h1>
+            <h1 className="text-2xl font-bold text-ink">Master Barang</h1>
             <p className="text-slate-300">
               Kelola daftar barang (tambah / hapus).
             </p>
@@ -307,7 +307,7 @@ export default function MasterBarang() {
             </button>
             <button
               onClick={fetchBarangList}
-              className="rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600"
+              className="rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-600"
             >
               Refresh
             </button>
@@ -339,7 +339,7 @@ export default function MasterBarang() {
                 setPage(1);
               }}
               placeholder="Cari nama/deskripsi barang…"
-              className="w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600 sm:w-80"
+              className="w-full rounded-xl border border-hairline/10 bg-slate-900 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600 sm:w-80"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -350,7 +350,7 @@ export default function MasterBarang() {
                 setPageSize(Number(e.target.value));
                 setPage(1);
               }}
-              className="rounded-xl border border-white/10 bg-slate-900 px-3 py-2 text-sm text-slate-200"
+              className="rounded-xl border border-hairline/10 bg-slate-900 px-3 py-2 text-sm text-slate-200"
             >
               {[5, 10, 20, 50].map((n) => (
                 <option key={n} value={n}>
@@ -362,7 +362,7 @@ export default function MasterBarang() {
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur">
+        <div className="overflow-x-auto rounded-2xl border border-hairline/10 bg-slate-900/80 backdrop-blur">
           <table className="min-w-full text-sm">
             <thead className="bg-slate-800/80">
               <tr className="text-left">
@@ -466,7 +466,7 @@ export default function MasterBarang() {
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={currentPage <= 1}
-              className="rounded-lg border border-white/10 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
+              className="rounded-lg border border-hairline/10 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
             >
               Prev
             </button>
@@ -476,7 +476,7 @@ export default function MasterBarang() {
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage >= totalPages}
-              className="rounded-lg border border-white/10 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
+              className="rounded-lg border border-hairline/10 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
             >
               Next
             </button>
@@ -491,12 +491,12 @@ export default function MasterBarang() {
             className="absolute inset-0 bg-black/60"
             onClick={() => setShowAdd(false)}
           />
-          <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-xl">
+          <div className="relative w-full max-w-md rounded-2xl border border-hairline/10 bg-slate-900 p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-white">Tambah Data</h3>
+              <h3 className="text-lg font-semibold text-ink">Tambah Data</h3>
               <button
                 onClick={() => setShowAdd(false)}
-                className="rounded-lg p-1 text-slate-300 hover:bg-white/10"
+                className="rounded-lg p-1 text-slate-300 hover:bg-hairline/10"
                 aria-label="Tutup"
               >
                 ✕
@@ -512,7 +512,7 @@ export default function MasterBarang() {
                   value={namaBarang}
                   onChange={(e) => setNamaBarang(e.target.value)}
                   placeholder="Contoh: Tinta Printer"
-                  className="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+                  className="w-full rounded-lg border border-hairline/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
                   autoFocus
                   required
                 />
@@ -527,7 +527,7 @@ export default function MasterBarang() {
                   onChange={(e) => setDeskripsiBarang(e.target.value)}
                   placeholder="Contoh: Ini tinta dari cumi"
                   rows={3}
-                  className="w-full rounded-lg border border-white/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+                  className="w-full rounded-lg border border-hairline/15 bg-slate-950 px-3 py-2 text-sm text-slate-100"
                 />
               </div>
 
@@ -537,7 +537,7 @@ export default function MasterBarang() {
                 <button
                   type="button"
                   onClick={() => setShowAdd(false)}
-                  className="rounded-xl border border-white/15 px-4 py-2 text-sm text-slate-200 hover:bg-white/5"
+                  className="rounded-xl border border-hairline/15 px-4 py-2 text-sm text-slate-200 hover:bg-hairline/5"
                 >
                   Batal
                 </button>

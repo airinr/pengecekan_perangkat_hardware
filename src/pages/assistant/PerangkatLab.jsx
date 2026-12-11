@@ -206,7 +206,7 @@ function PerangkatLabView({ LAB_CODE, labId, labName, onChangeLab }) {
                 key={lab}
                 type="button"
                 onClick={() => onChangeLab(lab)}
-                className={`px-3 py-1.5 text-sm ${labId === lab ? "bg-slate-700 text-white" : "bg-slate-900 text-slate-300 hover:bg-slate-800"}`}
+                className={`px-3 py-1.5 text-sm ${labId === lab ? "bg-blue-600 text-white" : "bg-slate-900 text-slate-300 hover:bg-slate-800"}`}
                 aria-pressed={labId === lab}
               >
                 Lab {lab}
@@ -215,7 +215,7 @@ function PerangkatLabView({ LAB_CODE, labId, labName, onChangeLab }) {
           </div>
           <button
             onClick={fetchLabData}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-700 px-3 py-1.5 text-sm font-medium text-white shadow hover:bg-slate-600"
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-700 px-3 py-1.5 text-sm font-medium text-ink shadow hover:bg-slate-600"
             aria-busy={loading}
           >
             {loading ? "Memuat…" : "Refresh"}
@@ -237,15 +237,15 @@ function PerangkatLabView({ LAB_CODE, labId, labName, onChangeLab }) {
       )}
 
       <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-4">
-        <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-3 sm:p-4 backdrop-blur shadow-sm">
+        <div className="rounded-2xl border border-hairline/10 bg-slate-900/80 p-3 sm:p-4 backdrop-blur shadow-sm">
           <div className="text-[11px] sm:text-xs text-slate-400">Total Jenis</div>
-          <div className="text-lg sm:text-2xl font-bold text-white mt-0.5">{totals.total}</div>
+          <div className="text-lg sm:text-2xl font-bold text-ink mt-0.5">{totals.total}</div>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-3 sm:p-4 backdrop-blur shadow-sm">
+        <div className="rounded-2xl border border-hairline/10 bg-slate-900/80 p-3 sm:p-4 backdrop-blur shadow-sm">
           <div className="text-[11px] sm:text-xs text-slate-400">Normal</div>
           <div className="text-lg sm:text-2xl font-bold text-emerald-400 mt-0.5">{totals.normal}</div>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-3 sm:p-4 backdrop-blur shadow-sm">
+        <div className="rounded-2xl border border-hairline/10 bg-slate-900/80 p-3 sm:p-4 backdrop-blur shadow-sm">
           <div className="text-[11px] sm:text-xs text-slate-400">Rusak/Hilang</div>
           <div className="text-lg sm:text-2xl font-bold text-rose-400 mt-0.5">{totals.rusak}</div>
         </div>

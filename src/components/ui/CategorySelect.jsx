@@ -21,7 +21,7 @@ export default function CategorySelect({ labShort, label }) {
         id="topik"
         defaultValue=""
         onChange={(e) => handleChange(e.target.value)}
-        className="mb-3 block w-full appearance-none rounded-xl border border-white/15 bg-slate-900/80 px-3 py-2 pr-9 text-xs sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="mb-3 block w-full appearance-none rounded-xl border border-hairline/15 bg-slate-900/80 px-3 py-2 pr-9 text-xs sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
       >
         <option value="" disabled>
           Pilih kategori

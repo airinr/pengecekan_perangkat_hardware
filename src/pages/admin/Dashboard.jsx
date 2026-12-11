@@ -29,8 +29,8 @@ export default function DashboardAdmin() {
   return (
     <div className="relative min-h-[calc(100dvh-3.5rem)] w-full overflow-hidden md:min-h-dvh">
       {/* Background */}
-      <div className="fixed inset-0 -z-10 bg-black">
-        <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" />
+      <div className="fixed inset-0 -z-10 bg-slate-950">
+        <div className="absolute inset-0 bg-surface/70 backdrop-blur-sm" />
       </div>
 
       {/* Main */}
@@ -38,7 +38,7 @@ export default function DashboardAdmin() {
 
         {/* Hero */}
         <div className="relative w-full max-w-3xl text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white drop-shadow-lg">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ink drop-shadow-lg">
             Dashboard Admin
           </h1>
           <p className="text-slate-200 mt-3 text-base sm:text-lg">
@@ -69,7 +69,7 @@ export default function DashboardAdmin() {
                   <div className="text-xs uppercase tracking-wider text-blue-300/90">
                     Laboratorium
                   </div>
-                  <div className="mt-1 text-lg font-semibold text-white">
+                  <div className="mt-1 text-lg font-semibold text-ink">
                     {lab.label}
                   </div>
                 </div>
@@ -96,7 +96,7 @@ export default function DashboardAdmin() {
                 <div className="text-xs uppercase tracking-wider text-blue-300/90">
                   Master
                 </div>
-                <div className="mt-1 text-lg font-semibold text-white">
+                <div className="mt-1 text-lg font-semibold text-ink">
                   Kelola Barang
                 </div>
               </div>
@@ -122,7 +122,7 @@ export default function DashboardAdmin() {
             <img
               src={jadwalImg}
               alt="Jadwal"
-              className="w-full max-w-3xl rounded-2xl border border-white/10 object-contain"
+              className="w-full max-w-3xl rounded-2xl border border-hairline/10 object-contain"
             />
           </div>
         </div>

@@ -68,7 +68,7 @@ export default function HistoryDetail() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-white/10 mb-2 active:scale-95 transition"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-ink bg-slate-800/80 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-hairline/10 mb-2 active:scale-95 transition"
         >
           ← Kembali
         </button>

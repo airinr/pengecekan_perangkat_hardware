@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { apiGet, apiUpload } from "@/lib/apiClient";
 import {
   FORM_ITEMS_BY_CODE,
   labCodeFromShort,
   labNameFromCode,
+  labShortFromCode,
   praktikumCodeFromSlug,
   praktikumNameFromCode,
+  praktikumPath,
+  praktikumSlugFromCode,
 } from "@/features/praktikum/constants";
 import {
   getCurrentUserName,
@@ -34,6 +37,7 @@ export default function PraktikumForm() {
 }
 
 function PraktikumFormView({ labCode, kodePraktikum }) {
+  const navigate = useNavigate();
   const defaultItems = useMemo(
     () => FORM_ITEMS_BY_CODE[kodePraktikum] ?? [],
     [kodePraktikum],
@@ -349,11 +353,15 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
         "Laporan Berhasil Terkirim!",
         "Laporan tersimpan dan menunggu persetujuan admin.",
       );
-      setTindakLanjut("");
-      setFotoFile(null);
-      setFotoPreview("");
-      setRows((prev) => prev.map((r) => ({ ...r, akhir: "", kerusakan: "" })));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // Setelah laporan tersimpan, bawa asisten ke histori praktikum yang sama.
+      navigate(
+        praktikumPath(
+          labShortFromCode(labCode),
+          praktikumSlugFromCode(kodePraktikum),
+        ),
+        { replace: true },
+      );
+      window.scrollTo({ top: 0 });
     } catch (err) {
       openError(err?.message || "Gagal menyimpan laporan praktikum.");
     } finally {
@@ -404,7 +412,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
         </div>
 
         {/* 1. KARTU INFORMASI PRAKTIKUM (Mobile-Friendly Form Fields) */}
-        <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-4 sm:p-5 shadow-sm backdrop-blur mb-6">
+        <div className="rounded-2xl border border-hairline/10 bg-slate-900/80 p-4 sm:p-5 shadow-sm backdrop-blur mb-6">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300 mb-4 flex items-center gap-2">
             <svg className="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -643,7 +651,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                       ? "border-rose-500/50 bg-rose-950/20"
                       : isComplete
                         ? "border-emerald-500/30 bg-slate-900/90"
-                        : "border-white/10 bg-slate-900/80"
+                        : "border-hairline/10 bg-slate-900/80"
                     }`}
                 >
                   {/* Baris Nama & Status */}
@@ -653,7 +661,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                         <span className="w-5 h-5 rounded-full bg-slate-800 text-[11px] font-bold text-slate-300 grid place-items-center">
                           {idx + 1}
                         </span>
-                        <h3 className="text-base font-semibold text-white">
+                        <h3 className="text-base font-semibold text-ink">
                           {r.name}
                         </h3>
                       </div>
@@ -679,10 +687,10 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                   </div>
 
                   {/* Kontrol Stepper & Input Jumlah */}
-                  <div className="bg-slate-950/60 rounded-xl p-3 border border-white/5 mb-3">
+                  <div className="bg-slate-950/60 rounded-xl p-3 border border-hairline/5 mb-3">
                     <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
                       <span>
-                        Stok Awal: <strong className="text-white text-sm">{r.awal !== "" ? r.awal : "—"}</strong>
+                        Stok Awal: <strong className="text-ink text-sm">{r.awal !== "" ? r.awal : "—"}</strong>
                       </span>
                       <button
                         type="button"
@@ -699,7 +707,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                       <button
                         type="button"
                         onClick={() => handleStepCount(r.id, -1)}
-                        className="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-white/10"
+                        className="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-hairline/10"
                         aria-label="Kurangi"
                       >
                         -
@@ -711,13 +719,13 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                         value={r.akhir}
                         onChange={(e) => handleRowChange(r.id, "akhir", e.target.value)}
                         placeholder={r.awal !== "" ? String(r.awal) : "0"}
-                        className="flex-1 min-w-0 h-11 text-center rounded-xl border border-slate-700 bg-slate-900 text-lg font-bold text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="flex-1 min-w-0 h-11 text-center rounded-xl border border-slate-700 bg-slate-900 text-lg font-bold text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
 
                       <button
                         type="button"
                         onClick={() => handleStepCount(r.id, 1)}
-                        className="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-white/10"
+                        className="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-lg font-bold flex items-center justify-center active:scale-90 transition border border-hairline/10"
                         aria-label="Tambah"
                       >
                         +
@@ -736,7 +744,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                         <button
                           type="button"
                           onClick={() => handleRowChange(r.id, "kerusakan", "")}
-                          className="text-[11px] text-slate-400 hover:text-white"
+                          className="text-[11px] text-slate-400 hover:text-ink"
                         >
                           Hapus
                         </button>
@@ -765,7 +773,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
           {/* ========================================================
               DESKTOP VIEW: Tabel Lebar Responsif
              ======================================================== */}
-          <div className="hidden md:block overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/80 shadow-sm backdrop-blur">
+          <div className="hidden md:block overflow-x-auto rounded-2xl border border-hairline/10 bg-slate-900/80 shadow-sm backdrop-blur">
             <table className="min-w-full text-sm">
               <thead className="bg-slate-800/80 text-left">
                 <tr>
@@ -777,7 +785,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                   <th className="px-4 py-3.5 text-slate-300 font-semibold">Catatan Kerusakan</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-hairline/5">
                 {rows.map((r, idx) => {
                   const awalNum = Number(r.awal || 0);
                   const isSet = r.akhir !== "";
@@ -786,12 +794,12 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                   return (
                     <tr
                       key={r.id}
-                      className={`hover:bg-white/5 transition ${isDiff ? "bg-rose-950/20" : ""
+                      className={`hover:bg-hairline/5 transition ${isDiff ? "bg-rose-950/20" : ""
                         }`}
                     >
                       <td className="px-4 py-3 text-slate-400 font-medium">{idx + 1}</td>
                       <td className="px-4 py-3">
-                        <span className="font-semibold text-white">{r.name}</span>
+                        <span className="font-semibold text-ink">{r.name}</span>
                       </td>
                       <td className="px-4 py-3 font-mono text-xs text-slate-400">
                         {r.idBarang || "—"}
@@ -809,7 +817,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                             value={r.akhir}
                             onChange={(e) => handleRowChange(r.id, "akhir", e.target.value)}
                             placeholder={r.awal !== "" ? String(r.awal) : "0"}
-                            className="w-24 h-9 text-center rounded-lg border border-slate-700 bg-slate-950 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-24 h-9 text-center rounded-lg border border-slate-700 bg-slate-950 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-blue-500"
                           />
                           <button
                             type="button"
@@ -844,7 +852,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
         {/* 3. TINDAK LANJUT & FOTO DOKUMENTASI (Mobile First) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           {/* Tindak Lanjut Card */}
-          <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-4 sm:p-5 shadow-sm backdrop-blur">
+          <div className="rounded-2xl border border-hairline/10 bg-slate-900/80 p-4 sm:p-5 shadow-sm backdrop-blur">
             <label className="block text-sm font-semibold text-slate-200 mb-1">
               Tindak Lanjut <span className="text-rose-400">*</span>
             </label>
@@ -863,7 +871,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                   key={sug}
                   type="button"
                   onClick={() => setTindakLanjut(sug)}
-                  className="rounded-full bg-slate-800 hover:bg-slate-700 border border-white/10 px-2.5 py-1 text-[11px] text-slate-300 active:scale-95 transition"
+                  className="rounded-full bg-slate-800 hover:bg-slate-700 border border-hairline/10 px-2.5 py-1 text-[11px] text-slate-300 active:scale-95 transition"
                 >
                   + {sug}
                 </button>
@@ -880,7 +888,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
           </div>
 
           {/* Foto Dokumentasi Card */}
-          <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-4 sm:p-5 shadow-sm backdrop-blur">
+          <div className="rounded-2xl border border-hairline/10 bg-slate-900/80 p-4 sm:p-5 shadow-sm backdrop-blur">
             <label className="block text-sm font-semibold text-slate-200 mb-1">
               Foto Praktikum <span className="text-rose-400">*</span>
             </label>
@@ -911,7 +919,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                 />
               </label>
             ) : (
-              <div className="rounded-xl border border-white/10 bg-slate-950 p-3">
+              <div className="rounded-xl border border-hairline/10 bg-slate-950 p-3">
                 <img
                   src={fotoPreview}
                   alt="Dokumentasi Praktikum"
@@ -949,7 +957,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
         {/* ========================================================
             STICKY BOTTOM SUBMIT BAR (Mobile & Desktop)
            ======================================================== */}
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/90 backdrop-blur-md border-t border-white/10 py-3 px-4 sm:px-6 lg:pl-64">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/90 backdrop-blur-md border-t border-hairline/10 py-3 px-4 sm:px-6 lg:pl-64">
           <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
             {/* Status Checklist ringkas */}
             <div className="flex items-center gap-2 text-xs">

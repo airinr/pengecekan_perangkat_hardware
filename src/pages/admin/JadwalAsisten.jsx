@@ -178,7 +178,7 @@ export default function JadwalAsisten() {
   return (
     <div className="p-3 sm:p-4 space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-white">Jadwal Asisten</h1>
+        <h1 className="text-xl font-semibold text-ink">Jadwal Asisten</h1>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -191,7 +191,7 @@ export default function JadwalAsisten() {
             type="button"
             onClick={fetchAllUsers}
             disabled={loading}
-            className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
+            className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-600 disabled:opacity-60"
           >
             {loading ? "Muat..." : "Refresh"}
           </button>

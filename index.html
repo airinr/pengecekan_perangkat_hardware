@@ -17,7 +17,55 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="/manifest.webmanifest" />
 
+  <!-- Terapkan tema tersimpan sebelum paint supaya tidak berkedip. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ap2sc.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {
+        /* localStorage diblokir: pakai tema gelap bawaan */
+      }
+    })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Warna Tailwind dipetakan ke CSS variable di src/theme.css; mode terang cukup mengganti variabelnya. -->
+  <script>
+    (function () {
+      var textShades = [50, 100, 200, 300, 400];
+      var deepShades = [800, 900, 950];
+      var themed = {};
+      ["blue", "emerald", "rose", "red", "green", "amber", "yellow", "cyan", "indigo", "violet", "purple", "sky", "teal"].forEach(function (name) {
+        var scale = {};
+        textShades.concat(deepShades).forEach(function (s) {
+          scale[s] = "rgb(var(--c-" + name + "-" + s + ") / <alpha-value>)";
+        });
+        themed[name] = scale;
+      });
+      var slate = {};
+      [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].forEach(function (s) {
+        slate[s] = "rgb(var(--c-slate-" + s + ") / <alpha-value>)";
+      });
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: Object.assign(themed, {
+              slate: slate,
+              ink: "rgb(var(--ink) / <alpha-value>)",
+              hairline: "rgb(var(--hairline) / <alpha-value>)",
+              surface: "rgb(var(--surface) / <alpha-value>)",
+              "surface-raised": "rgb(var(--surface-raised) / <alpha-value>)",
+              line: "rgb(var(--line) / <alpha-value>)",
+              "ink-muted": "rgb(var(--ink-muted) / <alpha-value>)",
+            }),
+          },
+        },
+      };
+    })();
+  </script>
   <title>AP2SC Hardware - Pengecekan Laboratorium UNIKOM</title>
 </head>
 

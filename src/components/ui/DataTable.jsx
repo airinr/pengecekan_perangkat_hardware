@@ -34,12 +34,12 @@ export function Table({
 
       {/* Table Container */}
       <div
-        className={`overflow-auto rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur shadow-sm ${
+        className={`overflow-auto rounded-2xl border border-hairline/10 bg-slate-900/80 backdrop-blur shadow-sm ${
           fill ? "min-h-0 flex-1" : ""
         }`}
       >
         <table className="min-w-full text-left text-xs sm:text-sm">
-          <thead className="bg-slate-800/80 text-slate-300 border-b border-white/10 backdrop-blur sticky top-0 z-10">
+          <thead className="bg-slate-800/80 text-slate-300 border-b border-hairline/10 backdrop-blur sticky top-0 z-10">
             <tr>
               {columns.map((c) => (
                 <th
@@ -58,12 +58,12 @@ export function Table({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-hairline/5">
             {isEmpty ? (
               <tr>
                 <td colSpan={columns.length || 1} className={`${dense ? "py-10" : "py-12"} px-4 text-center`}>
                   <div className="flex flex-col items-center justify-center">
-                    <div className="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-400 grid place-items-center mb-3 border border-white/10">
+                    <div className="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-400 grid place-items-center mb-3 border border-hairline/10">
                       <svg
                         className="w-6 h-6 opacity-80"
                         fill="none"
@@ -91,7 +91,7 @@ export function Table({
               data.map((row, i) => (
                 <tr
                   key={row.id ?? row.idHistory ?? i}
-                  className="hover:bg-white/[0.04] transition-colors duration-150 odd:bg-white/[0.015]"
+                  className="hover:bg-hairline/[0.04] transition-colors duration-150 odd:bg-hairline/[0.015]"
                 >
                   {columns.map((c) => (
                     <td

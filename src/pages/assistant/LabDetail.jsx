@@ -39,7 +39,7 @@ export default function LabDetail() {
               key={item.slug}
               type="button"
               onClick={() => go(item.slug)}
-              className="group relative w-full rounded-2xl border border-white/10 bg-slate-900/70 p-5 text-left text-white shadow-md transition hover:bg-slate-800/80 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 h-full"
+              className="group relative w-full rounded-2xl border border-hairline/10 bg-slate-900/70 p-5 text-left text-ink shadow-md transition hover:bg-slate-800/80 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 h-full"
               aria-label={`Buka ${item.title}`}
             >
               <div className="flex items-start gap-3">
