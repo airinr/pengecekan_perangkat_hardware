@@ -93,8 +93,8 @@ export default function Absen() {
   };
 
   return (
-    <div className="px-3 sm:px-6 lg:px-8 pt-16 sm:pt-6 pb-10">
-      <div className="lg:ml-56 lg:pl-5 max-w-3xl">
+    <div className="px-3 sm:px-6 lg:px-8 pt-3 pb-10">
+      <div className="max-w-3xl">
         <div className="mb-5">
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
             Absen Harian

@@ -276,14 +276,14 @@ export default function MasterBarang() {
   };
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-[calc(100dvh-3.5rem)] md:min-h-dvh">
       {/* Background */}
       <div className="fixed inset-0 -z-10">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_10%,rgba(59,130,246,0.10),transparent)]" />
       </div>
 
-      <div className="container mx-auto px-4 py-6 sm:py-8 lg:ml-56 pt-16 sm:pt-6">
+      <div className="mx-auto w-full max-w-7xl px-3 py-3 sm:px-5">
         {/* Header */}
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>

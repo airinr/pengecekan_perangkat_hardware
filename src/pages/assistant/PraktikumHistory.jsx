@@ -107,7 +107,7 @@ function PraktikumHistoryView({
   }));
 
   return (
-    <div className="px-3 sm:px-6 lg:px-8 pt-16 sm:pt-6 pb-6">
+    <div className="px-3 sm:px-6 lg:px-8 pt-3 pb-6">
       <CategorySelect labShort={labShort} />
       <ExportCsvPanel
         title={`Export CSV histori praktikum (${praktikumName} — ${labName})`}

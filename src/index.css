@@ -53,9 +53,9 @@ button {
 button:hover {
   border-color: #646cff;
 }
-button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
 }
 
 @media (prefers-color-scheme: light) {
@@ -91,3 +91,22 @@ input:-webkit-autofill:active {
   caret-color: #0f172a !important;
 }
 
+
+/* Shell aplikasi: ruang topbar mobile dan sidebar desktop diatur di satu tempat. */
+.app-content {
+  padding-top: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .app-content {
+    padding-top: 0;
+    padding-left: var(--sidebar-w, 14rem);
+    transition: padding-left 200ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-content {
+    transition: none;
+  }
+}

@@ -1,10 +1,24 @@
 import React from "react";
 
-export function Table({ columns = [], data = [], emptyMessage, emptySubtext }) {
+export function Table({
+  columns = [],
+  data = [],
+  emptyMessage,
+  emptySubtext,
+  dense = false,
+  fill = false,
+}) {
   const isEmpty = !Array.isArray(data) || data.length === 0;
+  const cellPad = dense ? "px-3 py-2" : "px-4 py-3.5";
+  const headPad = dense ? "px-3 py-2" : "px-4 py-3.5";
+  const headWrap = dense ? "whitespace-normal" : "whitespace-nowrap";
 
   return (
-    <div className="w-full">
+    <div
+      className={`w-full ${
+        fill ? "flex min-h-0 flex-1 flex-col" : ""
+      }`}
+    >
       {/* Mobile scroll hint */}
       {!isEmpty && (
         <div className="flex sm:hidden items-center justify-between text-[11px] text-slate-400 px-2 py-1.5 mb-1.5">
@@ -19,14 +33,18 @@ export function Table({ columns = [], data = [], emptyMessage, emptySubtext }) {
       )}
 
       {/* Table Container */}
-      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur shadow-sm">
+      <div
+        className={`overflow-auto rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur shadow-sm ${
+          fill ? "min-h-0 flex-1" : ""
+        }`}
+      >
         <table className="min-w-full text-left text-xs sm:text-sm">
           <thead className="bg-slate-800/80 text-slate-300 border-b border-white/10 backdrop-blur sticky top-0 z-10">
             <tr>
               {columns.map((c) => (
                 <th
                   key={c.key}
-                  className={`px-4 py-3.5 font-semibold text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 whitespace-nowrap ${
+                  className={`${headPad} ${headWrap} font-semibold text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 ${
                     c.align === "right"
                       ? "text-right"
                       : c.align === "center"
@@ -43,7 +61,7 @@ export function Table({ columns = [], data = [], emptyMessage, emptySubtext }) {
           <tbody className="divide-y divide-white/5">
             {isEmpty ? (
               <tr>
-                <td colSpan={columns.length || 1} className="py-12 px-4 text-center">
+                <td colSpan={columns.length || 1} className={`${dense ? "py-10" : "py-12"} px-4 text-center`}>
                   <div className="flex flex-col items-center justify-center">
                     <div className="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-400 grid place-items-center mb-3 border border-white/10">
                       <svg
@@ -78,7 +96,7 @@ export function Table({ columns = [], data = [], emptyMessage, emptySubtext }) {
                   {columns.map((c) => (
                     <td
                       key={c.key}
-                      className={`px-4 py-3.5 text-slate-200 align-middle ${
+                      className={`${cellPad} text-slate-200 align-middle ${
                         c.align === "right"
                           ? "text-right"
                           : c.align === "center"

@@ -27,14 +27,14 @@ export default function DashboardAdmin() {
   }, [fetchDamaged]);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden pt-16 sm:pt-6">
+    <div className="relative min-h-[calc(100dvh-3.5rem)] w-full overflow-hidden md:min-h-dvh">
       {/* Background */}
       <div className="fixed inset-0 -z-10 bg-black">
         <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" />
       </div>
 
       {/* Main */}
-      <div className="flex flex-col items-center justify-center min-h-screen px-4 lg:ml-56">
+      <div className="flex flex-col items-center justify-center min-h-[calc(100dvh-3.5rem)] px-4 md:min-h-dvh">
 
         {/* Hero */}
         <div className="relative w-full max-w-3xl text-center mb-10">

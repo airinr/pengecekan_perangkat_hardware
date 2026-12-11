@@ -191,7 +191,7 @@ function PerangkatLabView({ LAB_CODE, labId, labName, onChangeLab }) {
   );
 
   return (
-    <div className="container mx-auto px-4 py-6 sm:py-8 lg:ml-56 pt-16 sm:pt-6">
+    <div className="mx-auto w-full max-w-7xl px-3 py-3 sm:px-5">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold">Perangkat Laboratorium {labName}</h1>

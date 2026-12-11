@@ -19,7 +19,7 @@ export default function LabDetail() {
   }));
 
   return (
-    <div className="mx-auto px-4 py-6 sm:py-8 lg:ml-56 pt-16 sm:pt-6">
+    <div className="mx-auto w-full px-3 py-3 sm:px-5">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-xl sm:text-2xl font-bold mb-2">
           Perangkat Laboratorium {lab.short}

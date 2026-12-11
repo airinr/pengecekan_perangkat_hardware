@@ -100,8 +100,8 @@ export default function AbsensiAsisten() {
       : `${bulanLabel} ${periode.tahun} · ${ringkasan.hadir} hadir · ${ringkasan.tidakHadir} tidak hadir · ${ringkasan.total} catatan`;
 
   return (
-    <div className="px-3 sm:px-6 lg:px-8 pt-16 sm:pt-6 pb-6">
-      <div className="lg:ml-56 lg:pl-5">
+    <div className="px-3 sm:px-6 lg:px-8 pt-3 pb-6">
+      <div>
         <TablePage
           containerClassName="py-0"
           title="Absensi Assistant"

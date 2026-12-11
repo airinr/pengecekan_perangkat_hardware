@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { Table } from "@/components/ui/DataTable";
+import PageShell from "@/components/layout/PageShell";
 import { praktikumPath } from "@/features/praktikum/constants";
 import { showErrorAlert, showWarningAlert, Toast } from "@/lib/swal";
 
@@ -20,6 +21,22 @@ const NGROK_HEADERS = { "ngrok-skip-browser-warning": "true" };
 
 // Kode Lab 610 (dipakai untuk API datalab).
 const LAB_ID = "LAB00002";
+
+function StatusCell({ value }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset ${
+        value === STATUS_COMPLETE
+          ? "bg-green-500/15 text-green-300 ring-green-500/30"
+          : value === STATUS_INCOMPLETE
+            ? "bg-yellow-500/15 text-yellow-300 ring-yellow-500/30"
+            : "bg-slate-500/15 text-slate-300 ring-slate-500/30"
+      }`}
+    >
+      {value}
+    </span>
+  );
+}
 
 export default function AdminLab610() {
   const navigate = useNavigate();
@@ -33,6 +50,7 @@ export default function AdminLab610() {
   const [q, setQ] = useState(""); // pencarian nama perangkat
   const [sortKey, setSortKey] = useState("no"); // default index asc
   const [sortDir, setSortDir] = useState("asc"); // asc | desc
+  const [activeTab, setActiveTab] = useState("inventory");
 
   // ======= Barang (untuk Add & Deskripsi) =======
   const [barangOptions, setBarangOptions] = useState([]);
@@ -265,8 +283,11 @@ export default function AdminLab610() {
   }, [rows, q, sortKey, sortDir]);
 
   const incompleteRows = useMemo(
-    () => filteredSortedRows.filter((r) => r.status === STATUS_INCOMPLETE),
-    [filteredSortedRows],
+    () =>
+      rows
+        .filter((r) => r.status === STATUS_INCOMPLETE)
+        .map((r, i) => ({ ...r, no: i + 1 })),
+    [rows],
   );
 
   const totals = useMemo(() => {
@@ -471,44 +492,75 @@ export default function AdminLab610() {
       {
         key: "status",
         header: "Status",
-        render: (v) => (
-          <span
-            className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset ${
-              v === STATUS_COMPLETE
-                ? "bg-green-500/15 text-green-300 ring-green-500/30"
-                : v === STATUS_INCOMPLETE
-                  ? "bg-yellow-500/15 text-yellow-300 ring-yellow-500/30"
-                  : "bg-slate-500/15 text-slate-300 ring-slate-500/30"
-            }`}
-          >
-            {v}
-          </span>
-        ),
+        render: (v) => <StatusCell value={v} />,
       },
       {
         key: "_actions",
         header: "Aksi",
         render: (_v, row) => (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => openDesc(row)}
-              className="rounded-md bg-violet-600/90 px-3 py-1 text-xs text-white hover:bg-violet-500"
+              className="grid h-8 w-8 place-items-center rounded-md p-0 bg-violet-600/90 text-white transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-400/50"
               title="Lihat deskripsi barang"
+              aria-label="Lihat deskripsi barang"
             >
-              Deskripsi
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
             </button>
 
             <button
               onClick={() => openEdit(row)}
-              className="rounded-md bg-blue-600/90 px-3 py-1 text-xs text-white hover:bg-blue-500"
+              className="grid h-8 w-8 place-items-center rounded-md p-0 bg-blue-600/90 text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400/50"
+              title="Edit perangkat"
+              aria-label="Edit perangkat"
             >
-              Edit
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zM18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+              </svg>
             </button>
           </div>
         ),
       },
     ],
     [openDesc],
+  );
+
+  const reportColumns = useMemo(
+    () => [
+      { key: "no", header: "#" },
+      { key: "nama", header: "Nama" },
+      { key: "jumlahNormal", header: "Jumlah Normal" },
+      { key: "jumlahRusak", header: "Jumlah Rusak" },
+      { key: "jumlah", header: "Tersedia" },
+      {
+        key: "status",
+        header: "Status",
+        render: (v) => <StatusCell value={v} />,
+      },
+      {
+        key: "_done",
+        header: "Aksi",
+        render: (_v, row) => (
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              className="h-4 w-4 accent-blue-600"
+              checked={false}
+              onChange={(e) => {
+                if (!e.target.checked) return;
+                setSelectedRow(row);
+                setShowConfirm(true);
+                e.target.checked = false;
+              }}
+            />
+            <span className="text-[11px] text-slate-300">Selesai</span>
+          </label>
+        ),
+      },
+    ],
+    [],
   );
 
   // ======= Export CSV (mengikuti filter + sort + reindex) =======
@@ -541,42 +593,34 @@ export default function AdminLab610() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-6 sm:py-8 lg:ml-56 pt-16 sm:pt-6">
-      {/* ===== Pilih kategori untuk laporan ===== */}
-      <label
-        htmlFor="topik"
-        className="mb-2 block text-sm font-medium text-slate-200"
-      >
-        Pilih kategori untuk melakukan laporan
-      </label>
-      <select
-        id="topik"
-        defaultValue=""
-        onChange={(e) => {
-          const slug = e.target.value; // slug bersih
-          if (!slug) return;
-          navigate(praktikumPath("610", slug));
-        }}
-        className="mb-6 block w-full appearance-none rounded-lg border border-white/15 bg-slate-900/60 px-3 lg:px-8 py-2 pr-10 text-sm md:text-base text-slate-100"
-      >
-        <option value="" disabled>
-          Pilih kategori
-        </option>
-        <option value="merakit-pc">Merakit Komputer</option>
-        <option value="bios-partisi">Bios dan Partisi</option>
-        <option value="jarkom">Jaringan Komputer</option>
-        <option value="troubleshooting">Troubleshooting</option>
-      </select>
-
+    <PageShell>
       {/* ===== Header + Actions ===== */}
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Perangkat Laboratorium 610</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-xl font-bold text-white">Perangkat Laboratorium 610</h1>
+          <p className="text-xs text-slate-400">
             Pantau stok dan kondisi perangkat per laboratorium.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label="Pilih kategori laporan"
+            defaultValue=""
+            onChange={(e) => {
+              const slug = e.target.value;
+              if (!slug) return;
+              navigate(praktikumPath("610", slug));
+            }}
+            className="h-8 max-w-[13rem] rounded-lg border border-white/15 bg-slate-900/60 px-2 text-xs text-slate-100"
+          >
+            <option value="" disabled>
+              Buat laporan…
+            </option>
+            <option value="merakit-pc">Merakit Komputer</option>
+            <option value="bios-partisi">Bios dan Partisi</option>
+            <option value="jarkom">Jaringan Komputer</option>
+            <option value="troubleshooting">Troubleshooting</option>
+          </select>
           <button
             onClick={async () => {
               setMode("add");
@@ -586,7 +630,7 @@ export default function AdminLab610() {
                 await fetchBarangOptions();
               setShowModal(true);
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-medium text-white shadow hover:bg-blue-500 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-blue-400/60"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-medium text-white shadow hover:bg-blue-500 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-blue-400/60"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -596,24 +640,20 @@ export default function AdminLab610() {
               stroke="currentColor"
               strokeWidth={1.5}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 4.5v15m7.5-7.5h-15"
-              />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
-            Tambah Perangkat
+            Tambah
           </button>
           <button
             onClick={fetchLabData}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-700 px-3 py-1.5 text-sm font-medium text-white shadow hover:bg-slate-600 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-slate-400/60"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-700 px-2.5 py-1.5 text-xs font-medium text-white shadow hover:bg-slate-600 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-slate-400/60"
             aria-busy={loading}
           >
             {loading ? "Memuat…" : "Refresh"}
           </button>
           <button
             onClick={exportCSV}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-3 py-1.5 text-sm font-medium text-white shadow hover:bg-emerald-600 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-emerald-400/60"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-2.5 py-1.5 text-xs font-medium text-white shadow hover:bg-emerald-600 active:scale-[.99] focus:outline-none focus:ring-2 focus:ring-emerald-400/60"
           >
             Export CSV
           </button>
@@ -622,151 +662,137 @@ export default function AdminLab610() {
 
       {/* ===== Alerts ===== */}
       {error && (
-        <div className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">
-          <div className="font-semibold">Gagal memuat</div>
-          <div className="opacity-90">{error}</div>
+        <div className="shrink-0 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+          <span className="font-semibold">Gagal memuat: </span>
+          <span className="opacity-90">{error}</span>
         </div>
       )}
 
-      {/* ===== Quick Stats (mengikuti filter) ===== */}
-      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-          <div className="text-xs text-slate-400">Total Perangkat</div>
-          <div className="text-2xl font-semibold">{totals.total}</div>
-        </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-          <div className="text-xs text-slate-400">Normal</div>
-          <div className="text-2xl font-semibold text-green-300">
-            {totals.normal}
-          </div>
-        </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-          <div className="text-xs text-slate-400">Rusak/Hilang</div>
-          <div className="text-2xl font-semibold text-yellow-300">
-            {totals.rusak}
-          </div>
-        </div>
-      </div>
-
-      {/* ===== Controls ===== */}
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Cari nama perangkat…"
-            className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600 sm:w-80"
-          />
-        </div>
-        <div className="flex items-center gap-2">
-          <label className="text-sm text-slate-400">Sort by:</label>
-          <select
-            value={sortKey}
-            onChange={(e) => setSortKey(e.target.value)}
-            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-slate-200"
+      {/* ===== Tabs ===== */}
+      <div
+        role="tablist"
+        aria-label="Data laboratorium"
+        className="flex shrink-0 items-center gap-1 border-b border-white/10"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "inventory"}
+          onClick={() => setActiveTab("inventory")}
+          className={`rounded-t-lg px-3 py-1.5 text-xs font-semibold transition ${
+            activeTab === "inventory"
+              ? "bg-slate-800 text-white"
+              : "bg-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          Perangkat
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "reports"}
+          onClick={() => setActiveTab("reports")}
+          className={`flex items-center gap-1.5 rounded-t-lg px-3 py-1.5 text-xs font-semibold transition ${
+            activeTab === "reports"
+              ? "bg-slate-800 text-white"
+              : "bg-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          Reports
+          <span
+            className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+              incompleteRows.length
+                ? "bg-yellow-500/20 text-yellow-300"
+                : "bg-slate-800 text-slate-400"
+            }`}
           >
-            <option value="no">No</option>
-            <option value="nama">Nama</option>
-            <option value="jumlahNormal">Jumlah Normal</option>
-            <option value="jumlahRusak">Jumlah Rusak</option>
-            <option value="jumlah">Tersedia</option>
-            <option value="status">Status</option>
-          </select>
-          <button
-            onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
-            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-slate-200"
-            title="Urutan"
-            aria-label="Urutan"
-          >
-            {sortDir === "asc" ? "↑" : "↓"}
-          </button>
-        </div>
+            {incompleteRows.length}
+          </span>
+        </button>
       </div>
 
-      {/* ===== Tabel utama ===== */}
-      <div className="relative">
-        {loading && (
-          <div className="absolute inset-0 z-10 rounded-2xl bg-slate-900/60 backdrop-blur-sm" />
-        )}
-        <Table columns={columns} data={filteredSortedRows} />
-      </div>
+      {activeTab === "inventory" ? (
+        <section
+          role="tabpanel"
+          aria-label="Perangkat"
+          className="flex min-h-0 flex-1 flex-col gap-2"
+        >
+          <div className="flex shrink-0 flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1">
+              Total{" "}
+              <strong className="ml-1 font-semibold text-slate-100">
+                {totals.total}
+              </strong>
+            </span>
+            <span className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1">
+              Normal{" "}
+              <strong className="ml-1 font-semibold text-green-300">
+                {totals.normal}
+              </strong>
+            </span>
+            <span className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1">
+              Rusak{" "}
+              <strong className="ml-1 font-semibold text-yellow-300">
+                {totals.rusak}
+              </strong>
+            </span>
+            <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
+              <input
+                type="text"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Cari nama perangkat…"
+                className="h-8 w-full rounded-lg border border-slate-800 bg-slate-900 px-2.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600 sm:w-56"
+              />
+              <select
+                value={sortKey}
+                onChange={(e) => setSortKey(e.target.value)}
+                aria-label="Urutkan berdasarkan"
+                className="h-8 rounded-lg border border-slate-800 bg-slate-900 px-2 py-0 text-xs text-slate-200"
+              >
+                <option value="no">No</option>
+                <option value="nama">Nama</option>
+                <option value="jumlahNormal">Jumlah Normal</option>
+                <option value="jumlahRusak">Jumlah Rusak</option>
+                <option value="jumlah">Tersedia</option>
+                <option value="status">Status</option>
+              </select>
+              <button
+                onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
+                className="h-8 rounded-lg border border-slate-800 bg-slate-900 px-2 py-0 text-xs text-slate-200"
+                title="Urutan"
+                aria-label="Urutan"
+              >
+                {sortDir === "asc" ? "↑" : "↓"}
+              </button>
+            </div>
+          </div>
 
-      {/* ===== Reports (otomatis muncul kalau ada yang rusak) ===== */}
-      {incompleteRows.length > 0 && (
-        <div className="mt-10">
-          <h2 className="mb-1 text-2xl font-bold">Reports</h2>
-          <p className="mb-4 text-sm text-slate-300">
-            Berikut merupakan data perangkat yang rusak/hilang
+          <div className="relative flex min-h-0 flex-1 flex-col">
+            {loading && (
+              <div className="absolute inset-0 z-10 rounded-2xl bg-slate-900/60 backdrop-blur-sm" />
+            )}
+            <Table dense fill columns={columns} data={filteredSortedRows} />
+          </div>
+        </section>
+      ) : (
+        <section
+          role="tabpanel"
+          aria-label="Reports"
+          className="flex min-h-0 flex-1 flex-col gap-2"
+        >
+          <p className="shrink-0 text-xs text-slate-400">
+            Berikut merupakan data perangkat yang rusak/hilang.
           </p>
-
-          <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 shadow-sm">
-            <table className="min-w-full text-sm">
-              <thead className="bg-slate-800">
-                <tr className="text-left">
-                  <th className="px-4 py-3 text-slate-200">#</th>
-                  <th className="px-4 py-3 text-slate-200">Nama</th>
-                  <th className="px-4 py-3 text-slate-200">Jumlah Normal</th>
-                  <th className="px-4 py-3 text-slate-200">Jumlah Rusak</th>
-                  <th className="px-4 py-3 text-slate-200">Tersedia</th>
-                  <th className="px-4 py-3 text-slate-200">Status</th>
-                  <th className="px-4 py-3 text-slate-200">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {incompleteRows.map((row) => (
-                  <tr
-                    key={row.id || row.no}
-                    className="border-t border-slate-800"
-                  >
-                    <td className="px-4 py-2">{row.no}</td>
-                    <td className="px-4 py-2">{row.nama}</td>
-                    <td className="px-4 py-2">{row.jumlahNormal}</td>
-                    <td className="px-4 py-2">{row.jumlahRusak}</td>
-                    <td className="px-4 py-2">{row.jumlah}</td>
-                    <td className="px-4 py-2">
-                      <span className="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-yellow-500/15 text-yellow-300 ring-yellow-500/30">
-                        {row.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-2">
-                      <label className="inline-flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          className="h-4 w-4 accent-blue-600"
-                          checked={false}
-                          onChange={(e) => {
-                            if (!e.target.checked) return;
-
-                            // ✅ buka modal konfirmasi (SAMA)
-                            setSelectedRow(row);
-                            setShowConfirm(true);
-
-                            // reset checkbox (karena checkbox ini tidak pakai state)
-                            e.target.checked = false;
-                          }}
-                        />
-                        <span className="text-xs text-slate-300">
-                          Selesai / sudah ditindaklanjuti
-                        </span>
-                      </label>
-                    </td>
-                  </tr>
-                ))}
-                {incompleteRows.length === 0 && (
-                  <tr>
-                    <td
-                      colSpan={7}
-                      className="px-4 py-6 text-center text-slate-400"
-                    >
-                      Tidak ada data.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+          <Table
+            dense
+            fill
+            columns={reportColumns}
+            data={incompleteRows}
+            emptyMessage="Tidak ada perangkat rusak/hilang"
+            emptySubtext="Semua perangkat dalam kondisi baik."
+          />
+        </section>
       )}
 
       {/* ✅ ===== Modal Konfirmasi Perbaikan (SAMA PESAN & UI) ===== */}
@@ -790,7 +816,7 @@ export default function AdminLab610() {
           <div
             ref={confirmRef}
             tabIndex={-1}
-            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl outline-none
+            className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 shadow-2xl outline-none
                        animate-[pop_.16s_ease-out]"
             style={{ transformOrigin: "center" }}
           >
@@ -917,7 +943,7 @@ export default function AdminLab610() {
             className="absolute inset-0 bg-black/60"
             onClick={() => setShowModal(false)}
           />
-          <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-xl">
+          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-white">
                 {mode === "add" ? "Tambah Perangkat" : "Edit Perangkat"}
@@ -1062,7 +1088,7 @@ export default function AdminLab610() {
             className="absolute inset-0 bg-black/60"
             onClick={() => setShowDesc(false)}
           />
-          <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-xl">
+          <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-white">
                 Deskripsi Barang
@@ -1108,6 +1134,6 @@ export default function AdminLab610() {
           </div>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

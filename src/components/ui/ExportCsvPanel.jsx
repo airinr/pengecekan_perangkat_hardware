@@ -65,7 +65,7 @@ export default function ExportCsvPanel({
   };
 
   return (
-    <div className="mb-4 rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur lg:ml-56 lg:pl-5 overflow-hidden transition-all">
+    <div className="mb-4 rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur overflow-hidden transition-all">
       {/* Collapsible Accordion Header */}
       <button
         type="button"

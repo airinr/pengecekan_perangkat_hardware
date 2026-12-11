@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Table } from "@/components/ui/DataTable";
+import PageShell from "@/components/layout/PageShell";
 import { showConfirmDialog, showErrorAlert, Toast } from "@/lib/swal";
 
 export default function DaftarKelas() {
@@ -530,25 +531,25 @@ export default function DaftarKelas() {
 
   // ========================== UI ==========================
   return (
-    <div className="lg:ml-56 lg:w-[calc(100vw-14rem)] w-full pt-16 sm:pt-6">
+    <PageShell>
       {/* Header */}
-      <div className="pl-4 pr-2 lg:pr-0 pt-2 pb-3 flex flex-wrap items-start justify-between gap-3">
+      <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Data Kelas</h1>
-          <p className="text-slate-400 text-sm">Kelola daftar kelas.</p>
+          <h1 className="text-xl font-bold text-white">Data Kelas</h1>
+          <p className="text-xs text-slate-400">Kelola daftar kelas.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={openAddModal}
-            className="rounded-xl bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+            className="rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
           >
             + Tambah Kelas
           </button>
           <button
             type="button"
             onClick={handleOpenImport}
-            className="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+            className="rounded-xl bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
           >
             ⬆️ Import CSV
           </button>
@@ -556,101 +557,64 @@ export default function DaftarKelas() {
             type="button"
             onClick={fetchKelas}
             disabled={loading}
-            className="rounded-xl bg-slate-700 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
+            className="rounded-xl bg-slate-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
           >
             {loading ? "Muat..." : "Refresh"}
           </button>
         </div>
       </div>
 
-      {/* Quick Stats */}
-      <div className="pl-4 pr-2 lg:pr-0">
-        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-            <div className="text-xs text-slate-400">Total Kelas</div>
-            <div className="text-2xl font-semibold text-white">
-              {rows.length}
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Alerts */}
-      <div className="pl-4 pr-2 lg:pr-0 space-y-2">
-        {!!success && (
-          <div className="rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-sm text-emerald-200">
-            {success}
-          </div>
-        )}
-        {!!error && (
-          <div className="rounded-lg border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">
-            {error}
-          </div>
-        )}
-      </div>
+      {(!!success || !!error) && (
+        <div className="shrink-0 space-y-1.5">
+          {!!success && (
+            <div className="rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-200">
+              {success}
+            </div>
+          )}
+          {!!error && (
+            <div className="rounded-lg border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-xs text-rose-200">
+              {error}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Toolbar + Table Card */}
-      <div className="pl-4 pr-2 lg:pr-0 pb-4">
-        <div className="rounded-none lg:rounded-l-2xl border border-white/10 bg-slate-900/60 backdrop-blur">
-          {/* Toolbar */}
-          <div className="flex flex-wrap items-center gap-3 p-4 border-b border-white/10">
-            <div className="relative w-full md:max-w-sm">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
-                🔎
-              </span>
-              <input
-                type="text"
-                value={qRaw}
-                onChange={(e) => setQRaw(e.target.value)}
-                placeholder="Cari Nama Kelas…"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-9 pr-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600"
-                aria-label="Kolom pencarian"
-              />
-            </div>
-            <div className="ml-auto text-xs text-slate-400">
-              {filtered.length} data ditampilkan
-            </div>
+      <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur">
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/10 p-3">
+          <div className="relative w-full md:max-w-sm">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+              🔎
+            </span>
+            <input
+              type="text"
+              value={qRaw}
+              onChange={(e) => setQRaw(e.target.value)}
+              placeholder="Cari Nama Kelas…"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-1.5 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600"
+              aria-label="Kolom pencarian"
+            />
           </div>
-
-          {/* Table / Empty */}
-          <div className="p-2">
-            {filtered.length > 0 ? (
-              <div className="overflow-x-auto rounded-none lg:rounded-l-xl">
-                <Table columns={columns} data={filtered} />
-              </div>
-            ) : (
-              <div className="flex flex-col items-center justify-center py-16">
-                <div className="text-3xl mb-2">📄</div>
-                <p className="text-slate-300">Belum ada data kelas.</p>
-                <p className="text-slate-500 text-sm">
-                  Tambahkan kelas baru atau muat ulang data.
-                </p>
-                <div className="mt-4 flex gap-2">
-                  <button
-                    onClick={openAddModal}
-                    className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-                  >
-                    + Tambah Kelas
-                  </button>
-                  <button
-                    onClick={handleOpenImport}
-                    className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
-                  >
-                    ⬆️ Import CSV
-                  </button>
-                  <button
-                    onClick={fetchKelas}
-                    disabled={loading}
-                    className="rounded-xl bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600 disabled:opacity-60"
-                  >
-                    {loading ? "Memuat…" : "Refresh"}
-                  </button>
-                </div>
-              </div>
-            )}
+          <div className="ml-auto flex items-center gap-2 text-xs text-slate-400">
+            <span className="rounded-lg border border-white/10 bg-slate-950/60 px-2 py-1">
+              Total: <strong className="font-semibold text-white">{rows.length}</strong>
+            </span>
+            <span>{filtered.length} ditampilkan</span>
           </div>
         </div>
-      </div>
+
+        <div className="flex min-h-0 flex-1 flex-col p-2">
+          <Table
+            dense
+            fill
+            columns={columns}
+            data={filtered}
+            emptyMessage="Belum ada data kelas"
+            emptySubtext="Tambahkan kelas baru atau muat ulang data."
+          />
+        </div>
+      </section>
 
       {/* === Modal Tambah/Edit Kelas === */}
       {open && (
@@ -658,12 +622,12 @@ export default function DaftarKelas() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4"
         >
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={modalRef}
-            className="relative z-[101] w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[101] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <h2 id="modal-title" className="text-lg font-semibold text-white">
@@ -735,12 +699,12 @@ export default function DaftarKelas() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-detail-title"
-          className="fixed inset-0 z-[110] flex items-center justify-center"
+          className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto p-4"
         >
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
           <div
             ref={detailModalRef}
-            className="relative z-[111] w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
+            className="relative z-[111] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <h2
@@ -808,10 +772,10 @@ export default function DaftarKelas() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-import-title"
-          className="fixed inset-0 z-[120] flex items-center justify-center"
+          className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto p-4"
         >
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-          <div className="relative z-[121] w-full max-w-md rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl">
+          <div className="relative z-[121] w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-5 shadow-2xl">
             <div className="mb-3 flex items-center justify-between">
               <h2
                 id="modal-import-title"
@@ -925,6 +889,6 @@ IF-6`}
           </div>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }

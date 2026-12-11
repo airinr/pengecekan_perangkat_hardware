@@ -63,7 +63,7 @@ export default function HistoryDetail() {
   }, [idHistory]);
 
   return (
-    <div className="pt-16 sm:pt-6 px-4 sm:px-6 lg:px-8 pb-8 lg:ml-56 lg:pl-5">
+    <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8">
       <div className="mb-4">
         <button
           type="button"

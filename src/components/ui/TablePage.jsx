@@ -56,7 +56,7 @@ export default function TablePage({
   columns,
   rows = [],
   note = "*Berikut merupakan laporan terakhir",
-  containerClassName = "py-4 sm:py-6 lg:ml-56 lg:pl-5",
+  containerClassName = "py-4 sm:py-6",
   enableSearch = true,
   searchPlaceholder = "Cari data…",
   dateKey = "tgl",

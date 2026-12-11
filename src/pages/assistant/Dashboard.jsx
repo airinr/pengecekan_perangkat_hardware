@@ -5,14 +5,14 @@ import { labPath, perangkatPath } from "@/features/praktikum/constants";
 
 export default function DashboardAsisten() {
   return (
-    <div className="relative min-h-[100dvh] w-full overflow-x-hidden pt-16 sm:pt-6">
+    <div className="relative min-h-[calc(100dvh-3.5rem)] w-full overflow-x-hidden md:min-h-dvh">
       {/* === FULL BLACK BACKGROUND === */}
       <div className="fixed inset-0 -z-50 bg-black" />
 
       {/* Page container */}
-      <div className="w-full max-w-6xl mx-auto px-4 py-6 sm:py-8 lg:ml-56 text-slate-100">
+      <div className="mx-auto w-full max-w-4xl px-4 py-6 text-slate-100">
         {/* Header */}
-        <div className="mb-6">
+        <div className="mb-8 text-center">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Dashboard Asisten
           </h1>
@@ -23,10 +23,10 @@ export default function DashboardAsisten() {
 
         {/* PERANGKAT LABORATORIUM */}
         <section className="mt-2">
-          <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3">
+          <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3 text-center">
             PERANGKAT LABORATORIUM
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <CardPerangkat
               lab="LAB-609"
               to={perangkatPath("609")}
@@ -44,10 +44,10 @@ export default function DashboardAsisten() {
 
         {/* PELAPORAN */}
         <section className="mt-8">
-          <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3">
+          <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3 text-center">
             PELAPORAN PERANGKAT LABORATORIUM
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <QuickAction
               to={labPath("609")}
               title="LAB-609"

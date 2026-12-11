@@ -882,9 +882,9 @@ export default function DaftarDosen() {
   };
 
   return (
-    <div className="lg:ml-56">
+    <div>
       {/* Header */}
-      <div className="px-4 pt-16 sm:pt-6 pb-3">
+      <div className="px-3 sm:px-4 pt-3 pb-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold text-white">Data Dosen</h1>

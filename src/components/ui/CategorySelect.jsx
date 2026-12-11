@@ -10,7 +10,7 @@ export default function CategorySelect({ labShort, label }) {
   };
 
   return (
-    <div className="py-2 sm:py-4 lg:ml-56 lg:pl-5">
+    <div className="py-2 sm:py-4">
       <label
         htmlFor="topik"
         className="mb-1.5 block text-xs sm:text-sm font-medium text-slate-200"

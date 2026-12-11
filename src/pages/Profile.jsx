@@ -212,7 +212,7 @@ export default function Profile() {
   ];
 
   return (
-    <div className="w-full min-h-screen bg-black text-slate-100 lg:ml-56 pt-16 sm:pt-6">
+    <div className="w-full min-h-[calc(100dvh-3.5rem)] bg-black text-slate-100 md:min-h-dvh">
       <div className="fixed inset-0 -z-10 bg-black" />
       <div className="fixed inset-0 -z-10 bg-gradient-to-r from-blue-600/30 via-indigo-600/20 to-cyan-500/10" />
 

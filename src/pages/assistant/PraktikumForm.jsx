@@ -365,7 +365,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
   const labName = labNameFromCode(labCode);
 
   return (
-    <div className="min-h-screen text-slate-100 pb-28 pt-16 sm:pt-6 lg:ml-56">
+    <div className="min-h-[calc(100dvh-3.5rem)] text-slate-100 pb-28 md:min-h-dvh">
       <form onSubmit={onSubmit} className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8">
 
         {/* Header Title Section */}
