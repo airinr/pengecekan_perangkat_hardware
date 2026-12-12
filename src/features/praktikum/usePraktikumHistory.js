@@ -6,6 +6,7 @@ import {
   getDosenName,
   getHistoryId,
   getPertemuan,
+  getRejectionReason,
   getUserName,
   isSameLab,
   toAbsoluteUrl,
@@ -58,6 +59,7 @@ export function usePraktikumHistory(kodePraktikum, labCode) {
             tindak_lanjut: h?.tindakLanjut ?? "",
             statusText: statusList[i],
             persetujuan: getApprovalStatus(h),
+            alasan: getRejectionReason(h),
           })),
         );
       } catch (e) {

@@ -125,4 +125,46 @@ export const showConfirmDialog = async ({
   return result.isConfirmed;
 };
 
+/**
+ * Dialog alasan penolakan (textarea wajib, maks 1000 karakter sesuai backend).
+ * Mengembalikan string alasan yang sudah di-trim, atau "" bila dibatalkan.
+ */
+export const showRejectionReasonDialog = async ({
+  title = "Tolak laporan?",
+  text = "Status tidak bisa diubah lagi.",
+  confirmButtonText = "Ya, Tolak",
+} = {}) => {
+  const theme = swalTheme();
+  const result = await Swal.fire({
+    ...theme,
+    customClass: {
+      ...theme.customClass,
+      input: "rounded-xl border border-line bg-surface-raised text-ink text-sm leading-relaxed",
+    },
+    title,
+    text,
+    input: "textarea",
+    inputPlaceholder:
+      "Contoh: Foto tanda tangan tidak terbaca, mohon unggah ulang.",
+    inputAttributes: {
+      maxlength: 1000,
+      "aria-label": "Alasan penolakan",
+    },
+    inputValidator: (value) => {
+      const v = String(value || "").trim();
+      if (!v) return "Alasan penolakan wajib diisi.";
+      if (v.length > 1000) return "Alasan penolakan maksimal 1000 karakter.";
+      return null;
+    },
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#e11d48", // rose-600
+    confirmButtonText,
+    cancelButtonText: "Batal",
+    reverseButtons: true,
+  });
+
+  return result.isConfirmed ? String(result.value || "").trim() : "";
+};
+
 export default Swal;

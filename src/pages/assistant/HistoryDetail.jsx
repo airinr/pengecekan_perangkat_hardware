@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import TablePage from "@/components/ui/TablePage";
 import { fetchDetailHistory } from "@/features/praktikum/api";
+import { getRejectionReason } from "@/features/praktikum/helpers";
 
 const columns = [
   { key: "no", header: "#" },
@@ -28,6 +29,7 @@ export default function HistoryDetail() {
   const { idHistory } = useParams();
   const navigate = useNavigate();
   const [rows, setRows] = useState([]);
+  const [history, setHistory] = useState(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
 
@@ -36,11 +38,15 @@ export default function HistoryDetail() {
     (async () => {
       setLoading(true);
       setErr("");
+      setHistory(null);
       try {
-        const list = await fetchDetailHistory(idHistory || "");
+        const { details, history: header } = await fetchDetailHistory(
+          idHistory || "",
+        );
         if (alive) {
+          setHistory(header);
           setRows(
-            list.map((it, i) => ({
+            details.map((it, i) => ({
               no: i + 1,
               idDataLab: getIdDataLab(it),
               namaBarang: getNamaBarang(it),
@@ -62,6 +68,8 @@ export default function HistoryDetail() {
     };
   }, [idHistory]);
 
+  const rejectionReason = getRejectionReason(history);
+
   return (
     <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8">
       <div className="mb-4">
@@ -73,6 +81,19 @@ export default function HistoryDetail() {
           ← Kembali
         </button>
       </div>
+      {rejectionReason && (
+        <div
+          role="alert"
+          className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 sm:px-4 sm:py-3"
+        >
+          <p className="text-xs font-semibold text-rose-300 sm:text-sm">
+            Laporan ditolak admin
+          </p>
+          <p className="mt-1 whitespace-pre-line text-xs text-ink sm:text-sm">
+            {rejectionReason}
+          </p>
+        </div>
+      )}
       <TablePage
         title="Detail History"
         containerClassName="py-0"

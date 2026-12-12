@@ -102,6 +102,11 @@ export function getApprovalStatus(h) {
   return APPROVAL_VALUES.includes(v) ? v : "";
 }
 
+export function getRejectionReason(h) {
+  const v = h?.rejectionReason ?? h?.rejection_reason ?? h?.alasanPenolakan;
+  return typeof v === "string" ? v.trim() : "";
+}
+
 export function computeStatus(details) {
   if (!Array.isArray(details) || details.length === 0)
     return STATUS_INCOMPLETE;

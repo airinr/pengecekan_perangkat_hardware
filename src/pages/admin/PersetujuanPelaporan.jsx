@@ -19,11 +19,13 @@ import {
   getDosenName,
   getHistoryId,
   getPertemuan,
+  getRejectionReason,
   getUserName,
 } from "@/features/praktikum/helpers";
 import {
   showConfirmDialog,
   showErrorAlert,
+  showRejectionReasonDialog,
   showSuccessAlert,
 } from "@/lib/swal";
 
@@ -59,21 +61,11 @@ export default function PersetujuanPelaporan() {
   const { rows, loading, err, reload } = useApprovalList(status);
   const navigate = useNavigate();
 
-  const decide = async (row, next) => {
+  const submitDecision = async (row, next, rejectionReason = "") => {
     const isApprove = next === APPROVAL_APPROVED;
-    const ok = await showConfirmDialog({
-      title: isApprove ? "Setujui laporan?" : "Tolak laporan?",
-      text: `Laporan ${row.praktikum}, pertemuan ${row.pertemuan}, oleh ${row.asisten} akan ditandai ${
-        isApprove ? "disetujui" : "ditolak"
-      }. Status tidak bisa diubah lagi.`,
-      confirmButtonText: isApprove ? "Ya, Setujui" : "Ya, Tolak",
-      icon: isApprove ? "question" : "warning",
-    });
-    if (!ok) return;
-
     setBusyId(row.idHistory);
     try {
-      await changeStatusApproval(row.idHistory, next);
+      await changeStatusApproval(row.idHistory, next, rejectionReason);
       await showSuccessAlert(
         "Status diperbarui",
         `Laporan ditandai ${isApprove ? "disetujui" : "ditolak"}.`,
@@ -86,6 +78,31 @@ export default function PersetujuanPelaporan() {
     } finally {
       setBusyId("");
     }
+  };
+
+  const decide = async (row, next) => {
+    const isApprove = next === APPROVAL_APPROVED;
+    const context = `Laporan ${row.praktikum}, pertemuan ${row.pertemuan}, oleh ${row.asisten}`;
+
+    if (!isApprove) {
+      // Backend mewajibkan rejectionReason saat menolak; alasan tampil ke pembuat laporan.
+      const reason = await showRejectionReasonDialog({
+        title: "Tolak laporan?",
+        text: `${context} akan ditandai ditolak. Status tidak bisa diubah lagi.`,
+      });
+      if (!reason) return;
+      await submitDecision(row, next, reason);
+      return;
+    }
+
+    const ok = await showConfirmDialog({
+      title: "Setujui laporan?",
+      text: `${context} akan ditandai disetujui. Status tidak bisa diubah lagi.`,
+      confirmButtonText: "Ya, Setujui",
+      icon: "question",
+    });
+    if (!ok) return;
+    await submitDecision(row, next);
   };
 
   const columns = [
@@ -101,7 +118,19 @@ export default function PersetujuanPelaporan() {
     {
       key: "status",
       header: "Status",
-      render: (v) => <ApprovalBadge value={v} />,
+      render: (v, row) => (
+        <div className="flex flex-col items-start gap-1">
+          <ApprovalBadge value={v} />
+          {row.alasan && (
+            <span
+              className="max-w-[18rem] whitespace-pre-line text-xs text-rose-300"
+              title={row.alasan}
+            >
+              {row.alasan}
+            </span>
+          )}
+        </div>
+      ),
     },
     {
       key: "aksi",
@@ -159,6 +188,7 @@ export default function PersetujuanPelaporan() {
     asisten: getUserName(h) || "-",
     waktu: h?.waktu ?? "",
     status: getApprovalStatus(h),
+    alasan: getRejectionReason(h),
   }));
 
   const note = loading

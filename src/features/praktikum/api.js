@@ -1,4 +1,5 @@
 import { apiGet, apiPut } from "@/lib/apiClient";
+import { APPROVAL_REJECTED } from "./constants";
 import { computeStatus } from "./helpers";
 
 export async function fetchPraktikumHistory(kodePraktikum, labCode, signal) {
@@ -9,16 +10,20 @@ export async function fetchPraktikumHistory(kodePraktikum, labCode, signal) {
   return Array.isArray(payload?.data) ? payload.data : [];
 }
 
+// Backend mengirim detail alat plus header kegiatan (status + rejectionReason).
 export async function fetchDetailHistory(idHistory) {
   const payload = await apiGet(
     `/praktikum/getDetailHistory/${encodeURIComponent(idHistory)}`,
   );
-  return Array.isArray(payload?.data) ? payload.data : [];
+  return {
+    details: Array.isArray(payload?.data) ? payload.data : [],
+    history: payload?.history ?? null,
+  };
 }
 
 export async function fetchHistoryStatus(idHistory) {
   try {
-    const details = await fetchDetailHistory(idHistory);
+    const { details } = await fetchDetailHistory(idHistory);
     return computeStatus(details);
   } catch {
     return "Tidak Lengkap";
@@ -31,9 +36,17 @@ export async function fetchApprovalList(status, signal) {
   return Array.isArray(payload?.data) ? payload.data : [];
 }
 
-export async function changeStatusApproval(idHistory, statusApproval) {
+export async function changeStatusApproval(
+  idHistory,
+  statusApproval,
+  rejectionReason = "",
+) {
+  const body =
+    statusApproval === APPROVAL_REJECTED
+      ? { status_approval: statusApproval, rejectionReason: rejectionReason.trim() }
+      : { status_approval: statusApproval };
   return apiPut(
     `/praktikum/changeStatusApproval/${encodeURIComponent(idHistory)}`,
-    { status_approval: statusApproval },
+    body,
   );
 }
