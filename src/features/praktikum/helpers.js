@@ -3,8 +3,10 @@ import {
   APPROVAL_APPROVED,
   APPROVAL_PENDING,
   APPROVAL_REJECTED,
+  PRAKTIKUMS,
   STATUS_COMPLETE,
   STATUS_INCOMPLETE,
+  praktikumSlugFromCode,
 } from "./constants";
 
 const APPROVAL_VALUES = [
@@ -95,6 +97,16 @@ export function getDosenName(h) {
 export function getPertemuan(h) {
   const v = h?.pertemuan;
   return v === null || v === undefined ? "" : v;
+}
+
+export function pertemuanOptionsFromCode(code) {
+  const slug = praktikumSlugFromCode(code);
+  return PRAKTIKUMS[slug]?.pertemuan ?? [];
+}
+
+export function praktikumNeedsDevices(code) {
+  const slug = praktikumSlugFromCode(code);
+  return PRAKTIKUMS[slug]?.requiresDevices !== false;
 }
 
 export function getApprovalStatus(h) {
@@ -195,7 +207,7 @@ export function humanizeError(raw = "") {
   if (msg.includes("tanggal"))
     return "Tanggal wajib diisi. Pilih tanggal pelaksanaan terlebih dahulu.";
   if (msg.includes("pertemuan"))
-    return "Pertemuan wajib diisi dengan angka bulat 1 sampai 16.";
+    return "Pilih pertemuan yang tersedia untuk tipe praktikum ini.";
   if (msg.includes("idkelasdosen"))
     return "Kelas yang dipilih tidak sesuai dengan periode. Pilih ulang dosen dan kelas.";
   if (msg.includes("dosen")) return "Pilih dosen terlebih dahulu.";

@@ -16,6 +16,8 @@ import {
   getNowTime,
   getTodayDate,
   humanizeError,
+  pertemuanOptionsFromCode,
+  praktikumNeedsDevices,
 } from "@/features/praktikum/helpers";
 import { showErrorAlert, showSuccessAlert } from "@/lib/swal";
 
@@ -42,6 +44,11 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     () => FORM_ITEMS_BY_CODE[kodePraktikum] ?? [],
     [kodePraktikum],
   );
+  const pertemuanOptions = useMemo(
+    () => pertemuanOptionsFromCode(kodePraktikum),
+    [kodePraktikum],
+  );
+  const butuhPerangkat = praktikumNeedsDevices(kodePraktikum);
 
   const [header, setHeader] = useState({
     tanggal: getTodayDate(),
@@ -126,7 +133,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
   const [prefillError, setPrefillError] = useState("");
 
   const fetchDatalab = useCallback(async () => {
-    if (!labCode) return;
+    if (!labCode || !butuhPerangkat) return;
     setLoadingPrefill(true);
     setPrefillError("");
     try {
@@ -152,7 +159,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     } finally {
       setLoadingPrefill(false);
     }
-  }, [labCode]);
+  }, [labCode, butuhPerangkat]);
 
   useEffect(() => {
     fetchDatalab();
@@ -298,13 +305,8 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     if (!labCode) return openError("LAB tidak ditemukan di URL.");
     if (!kodePraktikum) return openError("KODE praktikum tidak ditemukan di URL.");
     if (!header.tanggal) return openError("tanggal");
-    if (header.pertemuan === "") return openError("pertemuan");
     const pertemuanNum = Number(header.pertemuan);
-    if (
-      !Number.isInteger(pertemuanNum) ||
-      pertemuanNum < 1 ||
-      pertemuanNum > 16
-    )
+    if (header.pertemuan === "" || !pertemuanOptions.includes(pertemuanNum))
       return openError("pertemuan");
     if (!header.idDosen) return openError("Pilih dosen pembina praktikum.");
     if (!header.idKelas || !header.idKelasDosen)
@@ -313,30 +315,35 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     if (!tindakLanjut.trim())
       return openError("Tindak lanjut wajib diisi sebelum mengirim laporan.");
 
-    const adaCatatanKurang = rows.some(
-      (r) =>
-        r.idBarang &&
-        r.akhir !== "" &&
-        Number(r.akhir) !== Number(r.awal) &&
-        !r.kerusakan?.trim(),
-    );
-    if (adaCatatanKurang) return openError("catatan");
+    const dataAlat = [];
+    if (butuhPerangkat) {
+      const adaCatatanKurang = rows.some(
+        (r) =>
+          r.idBarang &&
+          r.akhir !== "" &&
+          Number(r.akhir) !== Number(r.awal) &&
+          !r.kerusakan?.trim(),
+      );
+      if (adaCatatanKurang) return openError("catatan");
+
+      rows.forEach((r) => {
+        const idBarang = (r.idBarang || "").trim();
+        if (!idBarang) return;
+        dataAlat.push({
+          idBarang,
+          jumlahAkhir: Number.isFinite(Number(r.akhir)) ? Number(r.akhir) : 0,
+          catatan: r.kerusakan || "",
+        });
+      });
+
+      if (dataAlat.length === 0)
+        return openError(
+          "Tidak ada data barang yang terhubung. Tunggu hingga data lab selesai dimuat.",
+        );
+    }
 
     if (!fotoFile)
       return openError("Foto dokumentasi praktikum wajib diunggah.");
-
-    const dataAlat = rows
-      .map((r) => ({
-        idBarang: (r.idBarang || "").trim(),
-        jumlahAkhir: Number.isFinite(Number(r.akhir)) ? Number(r.akhir) : 0,
-        catatan: r.kerusakan || "",
-      }))
-      .filter((x) => x.idBarang);
-
-    if (dataAlat.length === 0)
-      return openError(
-        "Tidak ada data barang yang terhubung. Tunggu hingga data lab selesai dimuat.",
-      );
 
     const waktuWithSeconds =
       header.waktuMulai.length === 5
@@ -399,7 +406,9 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
             Form Pelaporan Praktikum
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-400">
-            Pengecekan fisik perangkat hardware setelah sesi praktikum selesai.
+            {butuhPerangkat
+              ? "Pengecekan fisik perangkat hardware setelah sesi praktikum selesai."
+              : "Laporan pelaksanaan pertemuan biasa tanpa pemeriksaan perangkat."}
           </p>
 
           {(loadingPrefill || prefillError) && (
@@ -451,21 +460,22 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
               >
                 Pertemuan <span className="text-rose-400">*</span>
               </label>
-              <input
+              <select
                 id="pertemuan"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={16}
-                step={1}
                 required
                 value={header.pertemuan}
                 onChange={(e) =>
                   setHeader((h) => ({ ...h, pertemuan: e.target.value }))
                 }
-                placeholder="1-16"
                 className="w-full h-11 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
+              >
+                <option value="">Pilih Pertemuan</option>
+                {pertemuanOptions.map((n) => (
+                  <option key={n} value={n}>
+                    Pertemuan {n}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Tahun Ajar */}
@@ -632,6 +642,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
         </div>
 
         {/* 2. SECTION DAFTAR PERANGKAT / KELENGKAPAN */}
+        {butuhPerangkat && (
         <div className="mb-6">
           {/* Header Section Peralatan + Tombol Pintas Set Lengkap */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -872,6 +883,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
             </table>
           </div>
         </div>
+        )}
 
         {/* 3. TINDAK LANJUT & FOTO DOKUMENTASI (Mobile First) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -986,18 +998,22 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
             {/* Status Checklist ringkas */}
             <div className="flex items-center gap-2 text-xs">
               <span
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-medium ${stats.problem > 0
-                    ? "bg-amber-500/20 text-amber-300"
-                    : stats.isAllFilled
-                      ? "bg-emerald-500/20 text-emerald-300"
-                      : "bg-slate-800 text-slate-400"
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-medium ${!butuhPerangkat
+                    ? "bg-slate-800 text-slate-400"
+                    : stats.problem > 0
+                      ? "bg-amber-500/20 text-amber-300"
+                      : stats.isAllFilled
+                        ? "bg-emerald-500/20 text-emerald-300"
+                        : "bg-slate-800 text-slate-400"
                   }`}
               >
-                {stats.problem > 0
-                  ? `⚠ ${stats.problem} Perlu Perhatian`
-                  : stats.isAllFilled
-                    ? "✓ Semua Lengkap"
-                    : `${stats.filled}/${stats.total} Item Terisi`}
+                {!butuhPerangkat
+                  ? "Tanpa pemeriksaan perangkat"
+                  : stats.problem > 0
+                    ? `⚠ ${stats.problem} Perlu Perhatian`
+                    : stats.isAllFilled
+                      ? "✓ Semua Lengkap"
+                      : `${stats.filled}/${stats.total} Item Terisi`}
               </span>
             </div>
 

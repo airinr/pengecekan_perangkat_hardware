@@ -14,8 +14,8 @@ export default function LabDetail() {
 
   const items = Object.entries(PRAKTIKUMS).map(([slug, v]) => ({
     slug,
-    title: `Praktikum ${v.name}`,
-    desc: lab.name,
+    title: v.requiresDevices ? `Praktikum ${v.name}` : v.name,
+    desc: v.requiresDevices ? lab.name : "Tanpa pemeriksaan perangkat",
   }));
 
   return (

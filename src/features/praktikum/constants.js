@@ -26,10 +26,36 @@ export function labNameFromCode(code) {
 }
 
 export const PRAKTIKUMS = {
-  "merakit-pc": { code: "PRTK00001", name: "Merakit Komputer" },
-  "bios-partisi": { code: "PRTK00002", name: "BIOS & Partisi" },
-  jarkom: { code: "PRTK00003", name: "Jaringan Komputer" },
-  troubleshooting: { code: "PRTK00004", name: "Troubleshooting" },
+  "merakit-pc": {
+    code: "PRTK00001",
+    name: "Merakit Komputer",
+    requiresDevices: true,
+    pertemuan: [3, 4, 5],
+  },
+  "bios-partisi": {
+    code: "PRTK00002",
+    name: "BIOS & Partisi",
+    requiresDevices: true,
+    pertemuan: [6, 7, 8],
+  },
+  jarkom: {
+    code: "PRTK00003",
+    name: "Jaringan Komputer",
+    requiresDevices: true,
+    pertemuan: [9, 10, 11],
+  },
+  troubleshooting: {
+    code: "PRTK00004",
+    name: "Troubleshooting",
+    requiresDevices: true,
+    pertemuan: [12, 13, 14],
+  },
+  "pertemuan-biasa": {
+    code: "PRTK00005",
+    name: "Pertemuan Biasa",
+    requiresDevices: false,
+    pertemuan: [1, 2, 15, 16],
+  },
 };
 
 export const PRAKTIKUM_CODE_TO_SLUG = Object.fromEntries(
@@ -65,6 +91,7 @@ export const FORM_ITEMS_BY_CODE = {
   PRTK00002: ["Flashdisk", "Komputer"],
   PRTK00003: ["Crimping Tools", "LAN Tester", "Pengupas Kabel", "Gunting"],
   PRTK00004: ["Flashdisk", "Komputer"],
+  PRTK00005: [], // Pertemuan biasa tidak memeriksa perangkat.
 };
 
 // Route builder bersih (tanpa query string).

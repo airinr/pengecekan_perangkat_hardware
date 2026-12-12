@@ -121,7 +121,7 @@ function PraktikumHistoryView({
       <TablePage
         title={`${praktikumName} — ${labName}`}
         addRoute={laporanPath(labShort, slug)}
-        addLabel={`+ Lakukan pelaporan praktikum ${praktikumName}`}
+        addLabel={`+ Lakukan pelaporan ${praktikumName}`}
         columns={columns}
         rows={tableRows}
         note={

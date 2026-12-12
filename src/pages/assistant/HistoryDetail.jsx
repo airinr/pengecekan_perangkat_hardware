@@ -106,7 +106,7 @@ export default function HistoryDetail() {
             : err
               ? `Error: ${err}`
               : rows.length === 0
-                ? "Belum ada data detail untuk ditampilkan."
+                ? "Tidak ada detail perangkat. Laporan Pertemuan Biasa memang tidak memeriksa perangkat."
                 : "*Berikut detail histori"
         }
       />

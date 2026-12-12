@@ -10,7 +10,10 @@ import React, {
 import { useNavigate } from "react-router-dom";
 import { Table } from "@/components/ui/DataTable";
 import PageShell from "@/components/layout/PageShell";
-import { praktikumPath } from "@/features/praktikum/constants";
+import {
+  PRAKTIKUMS,
+  praktikumPath,
+} from "@/features/praktikum/constants";
 import { showErrorAlert, showWarningAlert, Toast } from "@/lib/swal";
 
 const STATUS_COMPLETE = "Lengkap";
@@ -616,10 +619,11 @@ export default function AdminLab610() {
             <option value="" disabled>
               Buat laporan…
             </option>
-            <option value="merakit-pc">Merakit Komputer</option>
-            <option value="bios-partisi">Bios dan Partisi</option>
-            <option value="jarkom">Jaringan Komputer</option>
-            <option value="troubleshooting">Troubleshooting</option>
+            {Object.entries(PRAKTIKUMS).map(([slug, v]) => (
+              <option key={slug} value={slug}>
+                {v.name}
+              </option>
+            ))}
           </select>
           <button
             onClick={async () => {

@@ -9,9 +9,10 @@ import {
   getRejectionReason,
   getUserName,
   isSameLab,
+  praktikumNeedsDevices,
   toAbsoluteUrl,
 } from "./helpers";
-import { STATUS_INCOMPLETE } from "./constants";
+import { STATUS_COMPLETE, STATUS_INCOMPLETE } from "./constants";
 
 export function usePraktikumHistory(kodePraktikum, labCode) {
   const [rows, setRows] = useState([]);
@@ -37,13 +38,16 @@ export function usePraktikumHistory(kodePraktikum, labCode) {
           controller.signal,
         );
         const data = payload.filter((h) => isSameLab(h, labCode));
-        const statusList = await Promise.all(
-          data.map((h) => {
-            const hid = getHistoryId(h);
-            if (!hid || controller.signal.aborted) return STATUS_INCOMPLETE;
-            return fetchHistoryStatus(hid);
-          }),
-        );
+        const butuhPerangkat = praktikumNeedsDevices(kodePraktikum);
+        const statusList = butuhPerangkat
+          ? await Promise.all(
+              data.map((h) => {
+                const hid = getHistoryId(h);
+                if (!hid || controller.signal.aborted) return STATUS_INCOMPLETE;
+                return fetchHistoryStatus(hid);
+              }),
+            )
+          : data.map(() => STATUS_COMPLETE);
         if (!alive) return;
         setRows(
           data.map((h, i) => ({

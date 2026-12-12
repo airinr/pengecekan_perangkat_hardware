@@ -1,7 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import jadwalImg from "@/assets/images/jadwal.png";
-import { labPath, perangkatPath } from "@/features/praktikum/constants";
+import {
+  PRAKTIKUMS,
+  labPath,
+  perangkatPath,
+} from "@/features/praktikum/constants";
+
+const PRAKTIKUM_NAMES = Object.values(PRAKTIKUMS)
+  .map((v) => v.name)
+  .join(", ");
 
 export default function DashboardAsisten() {
   return (
@@ -51,13 +59,13 @@ export default function DashboardAsisten() {
             <QuickAction
               to={labPath("609")}
               title="LAB-609"
-              desc="Kelas praktikum: Merakit Komputer, BIOS & Partisi, Jaringan Komputer, Troubleshooting"
+              desc={`Kelas praktikum: ${PRAKTIKUM_NAMES}`}
               badge="Hardware"
             />
             <QuickAction
               to={labPath("610")}
               title="LAB-610"
-              desc="Kelas praktikum: Merakit Komputer, BIOS & Partisi, Jaringan Komputer, Troubleshooting"
+              desc={`Kelas praktikum: ${PRAKTIKUM_NAMES}`}
               tone="secondary"
               badge="Hardware"
             />
