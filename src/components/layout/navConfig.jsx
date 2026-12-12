@@ -108,6 +108,7 @@ function IconChecklist({ className }) {
 export const adminNav = [
   { type: "link", label: "Dashboard", to: "/dashboard_admin", icon: IconDashboard },
   { type: "link", label: "Persetujuan", to: "/admin/persetujuan", icon: IconApproval },
+  { type: "link", label: "BAP Gaji", to: "/admin/bap", icon: IconReport, hint: "Rekap BAP Gaji" },
   { type: "link", label: "Absensi", to: "/admin/absensi", icon: IconAttendance },
   { type: "section", label: "Laboratorium" },
   { type: "link", label: "Lab 609", to: "/admin/lab/609", icon: IconMonitor, hint: "Laboratorium · Lab 609" },
@@ -128,5 +129,6 @@ export const asistenNav = [
   { type: "link", label: "Lab 609", to: "/lab/609", icon: IconReport, hint: "Laporan · Lab 609" },
   { type: "link", label: "Lab 610", to: "/lab/610", icon: IconReport, hint: "Laporan · Lab 610" },
   { type: "link", label: "Absen", to: "/absen", icon: IconChecklist },
+  { type: "link", label: "BAP Saya", to: "/bap", icon: IconReport, hint: "BAP Saya" },
   { type: "link", label: "Profile", to: "/profile", icon: IconProfile },
 ];

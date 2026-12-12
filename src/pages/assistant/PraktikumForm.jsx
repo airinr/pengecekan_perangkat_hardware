@@ -48,6 +48,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     pertemuan: "",
     idDosen: "",
     idKelas: "",
+    idKelasDosen: "",
     asisten: getCurrentUserName(),
     waktuMulai: getNowTime(),
     waktuSelesai: "",
@@ -206,7 +207,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     async (idDosen) => {
       if (!idDosen) {
         setKelasOptions([]);
-        setHeader((h) => ({ ...h, idKelas: "" }));
+        setHeader((h) => ({ ...h, idKelas: "", idKelasDosen: "" }));
         return;
       }
       setKelasLoading(true);
@@ -225,18 +226,24 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
             : [];
         const parsed = list
           .map((k) => ({
+            idKelasDosen:
+              k?.idKelasDosen === null || k?.idKelasDosen === undefined
+                ? ""
+                : String(k.idKelasDosen),
             id: String(k?.idKelas || k?.kodeKelas || k?.id || "").trim(),
             label: String(k?.namaKelas || k?.kelas || k?.label || "").trim(),
           }))
-          .filter((x) => x.id && x.label);
+          .filter((x) => x.idKelasDosen && x.id && x.label);
         setKelasOptions(parsed);
         setHeader((h) =>
-          parsed.some((k) => k.id === h.idKelas) ? h : { ...h, idKelas: "" },
+          parsed.some((k) => k.idKelasDosen === h.idKelasDosen)
+            ? h
+            : { ...h, idKelas: "", idKelasDosen: "" },
         );
       } catch (e) {
         setKelasErr(e?.message || "Gagal memuat kelas dosen.");
         setKelasOptions([]);
-        setHeader((h) => ({ ...h, idKelas: "" }));
+        setHeader((h) => ({ ...h, idKelas: "", idKelasDosen: "" }));
         openError(e?.message);
       } finally {
         setKelasLoading(false);
@@ -249,7 +256,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     if (header.idDosen) fetchKelasByDosen(header.idDosen);
     else {
       setKelasOptions([]);
-      setHeader((h) => ({ ...h, idKelas: "" }));
+      setHeader((h) => ({ ...h, idKelas: "", idKelasDosen: "" }));
     }
   }, [header.idDosen, tahunAjar, semester, fetchKelasByDosen]);
 
@@ -300,7 +307,8 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     )
       return openError("pertemuan");
     if (!header.idDosen) return openError("Pilih dosen pembina praktikum.");
-    if (!header.idKelas) return openError("Pilih kelas praktikum.");
+    if (!header.idKelas || !header.idKelasDosen)
+      return openError("Pilih kelas praktikum.");
     if (!header.waktuMulai) return openError("Isi waktu mulai praktikum.");
     if (!tindakLanjut.trim())
       return openError("Tindak lanjut wajib diisi sebelum mengirim laporan.");
@@ -338,6 +346,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
     const fd = new FormData();
     fd.append("waktu", waktuWithSeconds);
     fd.append("idKelas", header.idKelas);
+    fd.append("idKelasDosen", header.idKelasDosen);
     fd.append("tanggal", header.tanggal);
     fd.append("pertemuan", String(pertemuanNum));
     fd.append("idDosen", header.idDosen);
@@ -496,7 +505,12 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
               <select
                 value={header.idDosen}
                 onChange={(e) =>
-                  setHeader((h) => ({ ...h, idDosen: e.target.value, idKelas: "" }))
+                  setHeader((h) => ({
+                    ...h,
+                    idDosen: e.target.value,
+                    idKelas: "",
+                    idKelasDosen: "",
+                  }))
                 }
                 className="w-full h-11 rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
@@ -518,8 +532,18 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                 Kelas <span className="text-rose-400">*</span>
               </label>
               <select
-                value={header.idKelas}
-                onChange={(e) => setHeader((h) => ({ ...h, idKelas: e.target.value }))}
+                value={header.idKelasDosen}
+                onChange={(e) => {
+                  const idKelasDosen = e.target.value;
+                  const option = kelasOptions.find(
+                    (k) => k.idKelasDosen === idKelasDosen,
+                  );
+                  setHeader((h) => ({
+                    ...h,
+                    idKelasDosen,
+                    idKelas: option?.id || "",
+                  }));
+                }}
                 disabled={!header.idDosen}
                 className={`w-full h-11 rounded-xl border ${header.idDosen ? "border-slate-700 bg-slate-950" : "border-slate-800 bg-slate-900/50 opacity-60"
                   } px-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500`}
@@ -532,7 +556,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
                       : "— Pilih Kelas —"}
                 </option>
                 {kelasOptions.map((k) => (
-                  <option key={k.id} value={k.id}>
+                  <option key={k.idKelasDosen} value={k.idKelasDosen}>
                     {k.label}
                   </option>
                 ))}

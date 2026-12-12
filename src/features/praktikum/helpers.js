@@ -191,6 +191,8 @@ export function humanizeError(raw = "") {
     return "Tanggal wajib diisi. Pilih tanggal pelaksanaan terlebih dahulu.";
   if (msg.includes("pertemuan"))
     return "Pertemuan wajib diisi dengan angka bulat 1 sampai 16.";
+  if (msg.includes("idkelasdosen"))
+    return "Kelas yang dipilih tidak sesuai dengan periode. Pilih ulang dosen dan kelas.";
   if (msg.includes("dosen")) return "Pilih dosen terlebih dahulu.";
   if (msg.includes("kelas")) return "Pilih kelas terlebih dahulu.";
   if (msg.includes("waktu")) return "Isi waktu mulai terlebih dahulu (HH:MM).";

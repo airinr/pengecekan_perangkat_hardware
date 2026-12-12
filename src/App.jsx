@@ -38,6 +38,7 @@ import DaftarDosen from "@/pages/admin/DaftarDosen";
 import DaftarKelas from "@/pages/admin/DaftarKelas";
 import MasterBarang from "@/pages/admin/MasterBarang";
 import PersetujuanPelaporan from "@/pages/admin/PersetujuanPelaporan";
+import BapGaji from "@/pages/admin/BapGaji";
 import AbsensiAsisten from "@/pages/admin/AbsensiAsisten";
 
 // ---- Legacy redirect: /perangkatlab?lab=609|610 -> /perangkat/:labId ----
@@ -138,6 +139,14 @@ function App() {
                 </RequireAuth>
               }
             />
+            <Route
+              path="/bap"
+              element={
+                <RequireAuth allowRoles={["asisten"]}>
+                  <BapGaji self />
+                </RequireAuth>
+              }
+            />
 
             {/* Admin */}
             <Route
@@ -153,6 +162,14 @@ function App() {
               element={
                 <RequireAuth allowRoles={["admin"]}>
                   <PersetujuanPelaporan />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/bap"
+              element={
+                <RequireAuth allowRoles={["admin"]}>
+                  <BapGaji />
                 </RequireAuth>
               }
             />
