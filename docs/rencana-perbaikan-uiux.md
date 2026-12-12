@@ -2,6 +2,8 @@
 
 Sumber tiket: `docs/tiket.md` (3 item). Dikerjakan sebagai satu rangkaian perubahan.
 
+Status: "Implemented"
+
 Batasan:
 - Tanpa perubahan API, bentuk payload, rute, dan konstanta domain (`src/features/praktikum/constants.js`).
 - Tanpa dependency baru. Tailwind tetap via CDN.

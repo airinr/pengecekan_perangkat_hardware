@@ -105,6 +105,15 @@ function IconChecklist({ className }) {
   );
 }
 
+function IconHistory({ className }) {
+  return (
+    <svg {...svgProps} className={className}>
+      <path d="M12 2.25a9.75 9.75 0 1 0 9.75 9.75.75.75 0 0 0-1.5 0A8.25 8.25 0 1 1 12 3.75c2.28 0 4.36.93 5.86 2.43l-1.45.03a.75.75 0 0 0 .03 1.5l3.25-.07a.75.75 0 0 0 .73-.75l-.07-3.25a.75.75 0 1 0-1.5.03l.03 1.36A9.71 9.71 0 0 0 12 2.25Z" />
+      <path d="M11.25 7.5a.75.75 0 0 1 1.5 0v4.19l2.72 2.72a.75.75 0 1 1-1.06 1.06l-2.9-2.9a.75.75 0 0 1-.26-.57V7.5Z" />
+    </svg>
+  );
+}
+
 export const adminNav = [
   { type: "link", label: "Dashboard", to: "/dashboard_admin", icon: IconDashboard },
   { type: "link", label: "Persetujuan", to: "/admin/persetujuan", icon: IconApproval },
@@ -126,6 +135,13 @@ export const asistenNav = [
   { type: "link", label: "Lab 609", to: "/perangkat/609", icon: IconMonitor, hint: "Perangkat · Lab 609" },
   { type: "link", label: "Lab 610", to: "/perangkat/610", icon: IconMonitor, hint: "Perangkat · Lab 610" },
   { type: "section", label: "Laporan" },
+  {
+    type: "link",
+    label: "Pelaporan Saya",
+    to: "/pelaporan-saya",
+    icon: IconHistory,
+    hint: "Semua laporan Anda",
+  },
   { type: "link", label: "Lab 609", to: "/lab/609", icon: IconReport, hint: "Laporan · Lab 609" },
   { type: "link", label: "Lab 610", to: "/lab/610", icon: IconReport, hint: "Laporan · Lab 610" },
   { type: "link", label: "Absen", to: "/absen", icon: IconChecklist },

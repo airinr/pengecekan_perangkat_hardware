@@ -10,6 +10,12 @@ export async function fetchPraktikumHistory(kodePraktikum, labCode, signal) {
   return Array.isArray(payload?.data) ? payload.data : [];
 }
 
+// Semua laporan milik asisten yang login (pending/approved/rejected) dari token.
+export async function fetchMyHistories(signal) {
+  const payload = await apiGet("/praktikum/getMyHistories", { signal });
+  return Array.isArray(payload?.data) ? payload.data : [];
+}
+
 // Backend mengirim detail alat plus header kegiatan (status + rejectionReason).
 export async function fetchDetailHistory(idHistory) {
   const payload = await apiGet(

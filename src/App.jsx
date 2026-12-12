@@ -22,6 +22,7 @@ import PraktikumForm from "@/pages/assistant/PraktikumForm";
 import HistoryDetail from "@/pages/assistant/HistoryDetail";
 import PerangkatLab from "@/pages/assistant/PerangkatLab";
 import Absen from "@/pages/assistant/Absen";
+import MyReports from "@/pages/assistant/MyReports";
 
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
@@ -144,6 +145,14 @@ function App() {
               element={
                 <RequireAuth allowRoles={["asisten"]}>
                   <BapGaji self />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/pelaporan-saya"
+              element={
+                <RequireAuth allowRoles={["asisten"]}>
+                  <MyReports />
                 </RequireAuth>
               }
             />

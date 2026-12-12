@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import TablePage from "@/components/ui/TablePage";
 import ApprovalBadge from "@/components/ui/ApprovalBadge";
+import ApprovalTabs from "@/components/ui/ApprovalTabs";
 import {
   APPROVAL_APPROVED,
-  APPROVAL_OPTIONS,
   APPROVAL_PENDING,
   APPROVAL_REJECTED,
   historiPath,
@@ -28,32 +28,6 @@ import {
   showRejectionReasonDialog,
   showSuccessAlert,
 } from "@/lib/swal";
-
-function TabBar({ value, onChange }) {
-  return (
-    <div
-      className="inline-flex rounded-xl border border-hairline/10 bg-slate-900/60 p-1"
-      role="group"
-      aria-label="Filter status persetujuan"
-    >
-      {APPROVAL_OPTIONS.map((opt) => (
-        <button
-          key={opt.value}
-          type="button"
-          aria-pressed={value === opt.value}
-          onClick={() => onChange(opt.value)}
-          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-            value === opt.value
-              ? "bg-blue-600 text-white"
-              : "bg-transparent text-slate-300 hover:bg-slate-800"
-          }`}
-        >
-          {opt.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export default function PersetujuanPelaporan() {
   const [status, setStatus] = useState(APPROVAL_PENDING);
@@ -208,7 +182,7 @@ export default function PersetujuanPelaporan() {
           containerClassName="py-0"
           title="Persetujuan Laporan"
           note={note}
-          toolbar={<TabBar value={status} onChange={setStatus} />}
+          toolbar={<ApprovalTabs value={status} onChange={setStatus} />}
           emptyMessage="Belum ada laporan pada status ini"
           emptySubtext="Laporan baru akan muncul di sini setelah asisten mengirimkannya."
           columns={columns}
